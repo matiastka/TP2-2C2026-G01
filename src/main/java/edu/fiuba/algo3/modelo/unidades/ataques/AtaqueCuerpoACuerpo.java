@@ -1,12 +1,14 @@
 package edu.fiuba.algo3.modelo.unidades.ataques;
 
-import java.util.Optional;
-
-import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.tablero.EfectoImpacto;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 
-public class AtaqueCuerpoACuerpo implements Ataque {
+import java.util.List;
 
+public class AtaqueCuerpoACuerpo implements Ataque {
     private final int danio;
     private final EfectoImpacto efecto;
 
@@ -15,13 +17,18 @@ public class AtaqueCuerpoACuerpo implements Ataque {
         this.efecto = efecto;
     }
 
-    @Override 
-    public Optional<Casilla> casillaImpactadaDesde(Posicion origen, Direccion direccion, Tablero tablero) {
+    @Override
+    public List<Posicion> posicionesAmenazadasDesde(Posicion origen, Direccion direccion, Tablero tablero) {
         Posicion objetivo = origen.siguienteEn(direccion);
         if (!tablero.estaEnRango(objetivo)) {
-            return Optional.empty();
+            return List.of();
         }
-        return Optional.of(tablero.enCasilla(objetivo));
+        return List.of(objetivo);
+    }
+
+    @Override
+    public void ofrecerObjetivoDesde(Posicion origen, Direccion direccion, Tablero tablero, BuscadorDeObjetivos buscador) {
+        tablero.ofrecerComoObjetivoEn(origen.siguienteEn(direccion), buscador);
     }
 
     @Override
@@ -30,9 +37,7 @@ public class AtaqueCuerpoACuerpo implements Ataque {
         if (!tablero.estaEnRango(objetivo)) {
             return;
         }
-
-        Casilla casillaObjetivo = tablero.enCasilla(objetivo);
-        casillaObjetivo.recibirDanio(danio);
-        casillaObjetivo.aplicarEfectoDeImpacto(efecto, direccion, tablero);
+        tablero.aplicarDanioEn(objetivo, this.danio);
+        tablero.aplicarEfectoDeImpactoEn(objetivo, this.efecto, direccion);
     }
 }

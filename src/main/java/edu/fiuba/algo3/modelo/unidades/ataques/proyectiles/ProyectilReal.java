@@ -1,9 +1,9 @@
 package edu.fiuba.algo3.modelo.unidades.ataques.proyectiles;
 
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.tablero.EfectoImpacto;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 
 public class ProyectilReal extends Proyectil {
 

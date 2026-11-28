@@ -1,10 +1,10 @@
 package edu.fiuba.algo3.modelo.unidades.ataques.proyectiles;
 
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.Transito;
+import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 
 public abstract class Proyectil implements Transito {
 
@@ -18,9 +18,7 @@ public abstract class Proyectil implements Transito {
 
     public void lanzarDesde(Posicion origen) {
         Posicion siguiente = origen.siguienteEn(this.direccion);
-        if (this.tablero.estaEnRango(siguiente)) {
-            this.tablero.enCasilla(siguiente).recibirTransito(this);
-        }
+       this.tablero.recibirTransitoEn(siguiente, this);
     }
 
     @Override

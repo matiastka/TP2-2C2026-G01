@@ -1,12 +1,15 @@
 package edu.fiuba.algo3.modelo.unidades.ataques;
 
-import java.util.Optional;
-
-import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.tablero.EfectoImpacto;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 
-public class AtaqueArtilleria implements Ataque {
+import java.util.ArrayList;
+import java.util.List;
 
+public class AtaqueArtilleria implements Ataque {
     private final int danio;
     private final int distancia;
     private final EfectoImpacto efectoAdyacente;
@@ -18,38 +21,44 @@ public class AtaqueArtilleria implements Ataque {
     }
 
     @Override
-    public Optional<Casilla> casillaImpactadaDesde(Posicion origen, Direccion direccion, Tablero tablero) {
-
-        Posicion objetivo = origen;
-        for (int i = 0; i < distancia; i++) {
-            objetivo = objetivo.siguienteEn(direccion);
-        }
-
+    public List<Posicion> posicionesAmenazadasDesde(Posicion origen, Direccion direccion, Tablero tablero) {
+        Posicion objetivo = objetivoDesde(origen, direccion);
         if (!tablero.estaEnRango(objetivo)) {
-            return Optional.empty();
+            return List.of();
         }
+        List<Posicion> posiciones = new ArrayList<>();
+        posiciones.add(objetivo);
+        for (Direccion cardinal : Direccion.cardinales()) {
+            Posicion adyacente = objetivo.siguienteEn(cardinal);
+            if (tablero.estaEnRango(adyacente)) {
+                posiciones.add(adyacente);
+            }
+        }
+        return List.copyOf(posiciones);
+    }
 
-        return Optional.of(tablero.enCasilla(objetivo));
+    @Override
+    public void ofrecerObjetivoDesde(Posicion origen, Direccion direccion, Tablero tablero, BuscadorDeObjetivos buscador) {
+        tablero.ofrecerComoObjetivoEn(objetivoDesde(origen, direccion), buscador);
     }
 
     @Override
     public void ejecutar(Posicion origen, Direccion direccion, Tablero tablero) {
-        Posicion objetivo = origen;
-        for (int i = 0; i < distancia; i++) {
-            objetivo = objetivo.siguienteEn(direccion);
-        }
-
+        Posicion objetivo = objetivoDesde(origen, direccion);
         if (!tablero.estaEnRango(objetivo)) {
             return;
         }
-
-        tablero.enCasilla(objetivo).recibirDanio(danio);
-
-        for (Direccion dirCard : Direccion.cardinales()) {
-            Posicion posAdyacente = objetivo.siguienteEn(dirCard);
-            if (tablero.estaEnRango(posAdyacente)) {
-                tablero.enCasilla(posAdyacente).aplicarEfectoDeImpacto(efectoAdyacente, dirCard, tablero);
-            }
+        tablero.aplicarDanioEn(objetivo, this.danio);
+        for (Direccion cardinal : Direccion.cardinales()) {
+            tablero.aplicarEfectoDeImpactoEn(objetivo.siguienteEn(cardinal), this.efectoAdyacente, cardinal);
         }
+    }
+
+    private Posicion objetivoDesde(Posicion origen, Direccion direccion) {
+        Posicion objetivo = origen;
+        for (int i = 0; i < this.distancia; i++) {
+            objetivo = objetivo.siguienteEn(direccion);
+        }
+        return objetivo;
     }
 }

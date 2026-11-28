@@ -1,25 +1,21 @@
 package edu.fiuba.algo3.modelo.unidades.ataques.proyectiles;
 
-import java.util.Optional;
-
+import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 
 public class ProyectilSimulado extends Proyectil {
 
-    private Optional<Casilla> casillaImpactada = Optional.empty();
+    private final BuscadorDeObjetivos buscador;
 
-    public ProyectilSimulado(Direccion direccion, Tablero tablero) {
+    public ProyectilSimulado(Direccion direccion, Tablero tablero, BuscadorDeObjetivos buscador) {
         super(direccion, tablero);
+        this.buscador = buscador;
     }
 
     @Override
     protected void impactar(Casilla casilla) {
-        this.casillaImpactada = Optional.of(casilla);
-    }
-
-    public Optional<Casilla> casillaImpactada() {
-        return this.casillaImpactada;
+        casilla.ofrecerComoObjetivo(this.buscador);
     }
 }
