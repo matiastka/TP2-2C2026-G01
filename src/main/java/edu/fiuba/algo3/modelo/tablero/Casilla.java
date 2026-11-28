@@ -5,8 +5,8 @@ import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.tablero.emergencias.Emergencia;
 import edu.fiuba.algo3.modelo.tablero.emergencias.EmergenciaVek;
 import edu.fiuba.algo3.modelo.tablero.emergencias.SinEmergencia;
-import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+
 import java.util.List;
 
 public class Casilla extends SujetoObservable {

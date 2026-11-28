@@ -1,7 +1,5 @@
 package edu.fiuba.algo3.vistas;
 
-import java.util.List;
-
 import edu.fiuba.algo3.controllers.ControladorPartida;
 import edu.fiuba.algo3.modelo.mapa.LectorDeMapa;
 import edu.fiuba.algo3.modelo.partida.Enjambre;
@@ -14,14 +12,16 @@ import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Artilleria;
 import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Canon;
 import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+import edu.fiuba.algo3.modelo.unidades.veks.ia.InteligenciaArtificialVek;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Avispon;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Luciernaga;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Saltador;
-import edu.fiuba.algo3.modelo.unidades.veks.ia.InteligenciaArtificialVek;
 import edu.fiuba.algo3.vistas.componentes.BotonAccionTurno;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+
+import java.util.List;
 
 /**
  * JavaFX App

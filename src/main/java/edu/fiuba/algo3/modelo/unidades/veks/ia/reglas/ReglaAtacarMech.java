@@ -1,11 +1,11 @@
 package edu.fiuba.algo3.modelo.unidades.veks.ia.reglas;
 
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.ataque.AtaqueAMech;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.ataque.AtaquePosible;
+
+import java.util.List;
 
 public class ReglaAtacarMech extends ReglaAtacar {
 

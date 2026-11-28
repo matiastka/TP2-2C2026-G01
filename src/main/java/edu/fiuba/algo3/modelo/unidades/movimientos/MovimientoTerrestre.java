@@ -1,8 +1,6 @@
 
 package edu.fiuba.algo3.modelo.unidades.movimientos;
 
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.excepciones.CaminoBloqueadoException;
 import edu.fiuba.algo3.modelo.excepciones.DestinoFueraDelTableroException;
 import edu.fiuba.algo3.modelo.excepciones.DestinoNoAlcanzableException;
@@ -12,6 +10,8 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.Transito;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
+
+import java.util.List;
 
 public class MovimientoTerrestre implements Movimiento, Transito {
 

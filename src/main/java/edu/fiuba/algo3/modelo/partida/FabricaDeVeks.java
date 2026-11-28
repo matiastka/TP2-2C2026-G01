@@ -1,8 +1,8 @@
 package edu.fiuba.algo3.modelo.partida;
 
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+
+import java.util.List;
 
 public class FabricaDeVeks {
 

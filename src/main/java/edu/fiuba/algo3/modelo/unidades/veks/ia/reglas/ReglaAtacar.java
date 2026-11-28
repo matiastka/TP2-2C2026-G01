@@ -1,13 +1,13 @@
 package edu.fiuba.algo3.modelo.unidades.veks.ia.reglas;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.ataque.AtaquePosible;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class ReglaAtacar implements ReglaPrioridadVek {
 

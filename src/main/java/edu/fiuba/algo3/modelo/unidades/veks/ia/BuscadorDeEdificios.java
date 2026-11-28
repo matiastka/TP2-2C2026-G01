@@ -12,6 +12,10 @@ public class BuscadorDeEdificios implements BuscadorDeObjetivos {
     private final List<Posicion> edificios = new ArrayList<>();
 
     @Override
+    public void encontrarMech(Casilla casilla) {
+    }
+
+    @Override
     public void encontrarEdificio(Casilla casilla) {
         this.edificios.add(casilla.obtenerPosicion());
     }

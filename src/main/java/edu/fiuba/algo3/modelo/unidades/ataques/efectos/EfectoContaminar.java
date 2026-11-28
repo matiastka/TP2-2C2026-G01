@@ -1,6 +1,9 @@
 package edu.fiuba.algo3.modelo.unidades.ataques.efectos;
 
-import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.tablero.EfectoImpacto;
+import edu.fiuba.algo3.modelo.tablero.Ocupante;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 
 public class EfectoContaminar implements EfectoImpacto {

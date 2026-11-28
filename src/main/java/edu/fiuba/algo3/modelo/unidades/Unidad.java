@@ -1,14 +1,17 @@
 package edu.fiuba.algo3.modelo.unidades;
 
-import java.util.List;
 import edu.fiuba.algo3.modelo.SujetoObservable;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.tablero.emergencias.EmergenciaVek;
+import edu.fiuba.algo3.modelo.unidades.estados.EstadoContaminado;
+import edu.fiuba.algo3.modelo.unidades.estados.EstadoSalud;
+import edu.fiuba.algo3.modelo.unidades.estados.EstadoSano;
 import edu.fiuba.algo3.modelo.unidades.movimientos.Movimiento;
-import edu.fiuba.algo3.modelo.unidades.estados.*;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+
+import java.util.List;
 
 public abstract class Unidad extends SujetoObservable implements Ocupante {
     private int vida;

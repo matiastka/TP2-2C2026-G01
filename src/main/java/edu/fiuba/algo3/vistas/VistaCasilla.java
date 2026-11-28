@@ -1,7 +1,5 @@
 package edu.fiuba.algo3.vistas;
 
-import java.util.Map;
-
 import edu.fiuba.algo3.modelo.Observador;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Ocupante;
@@ -12,6 +10,8 @@ import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+
+import java.util.Map;
 
 public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcupante {
     private static final Map<String, String> ESTILOS_DE_TERRENO = Map.of(

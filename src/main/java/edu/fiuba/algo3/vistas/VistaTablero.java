@@ -1,9 +1,5 @@
 package edu.fiuba.algo3.vistas;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import edu.fiuba.algo3.modelo.Observador;
 import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
@@ -11,6 +7,10 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import javafx.scene.layout.GridPane;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class VistaTablero extends GridPane implements Observador, ReceptorDeClicEnCasilla {
     private final Partida partida;

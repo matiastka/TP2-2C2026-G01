@@ -1,11 +1,11 @@
 package edu.fiuba.algo3.modelo.partida;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.tablero.BuscadorDeEmergencias;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class CasillasParaEmergencia implements BuscadorDeEmergencias {
 

@@ -1,7 +1,5 @@
 package edu.fiuba.algo3.entrega_3;
 
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.mapa.LectorDeMapa;
 import edu.fiuba.algo3.modelo.partida.FabricaDeVeks;
 import edu.fiuba.algo3.modelo.partida.GeneradorDeEmergencias;
@@ -13,6 +11,8 @@ import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Saltador;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

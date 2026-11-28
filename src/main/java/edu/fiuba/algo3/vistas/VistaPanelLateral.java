@@ -5,9 +5,9 @@ import edu.fiuba.algo3.controllers.ControladorPartida;
 import edu.fiuba.algo3.modelo.Observador;
 import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.vistas.seleccion.SeleccionJugador;
 import edu.fiuba.algo3.vistas.componentes.BotonAccionTurno;
 import edu.fiuba.algo3.vistas.componentes.TarjetaUnidad;
+import edu.fiuba.algo3.vistas.seleccion.SeleccionJugador;
 import javafx.geometry.Insets;
 import javafx.scene.layout.VBox;
 

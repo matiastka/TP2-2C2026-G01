@@ -1,7 +1,5 @@
 package edu.fiuba.algo3.modelo.unidades.veks;
 
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.ReceptorDeOcupante;
@@ -16,6 +14,8 @@ import edu.fiuba.algo3.modelo.unidades.veks.anuncios.SinAtaquePreparado;
 import edu.fiuba.algo3.modelo.unidades.veks.estado.EstadoTurnoVek;
 import edu.fiuba.algo3.modelo.unidades.veks.estado.EstadoVekDisponible;
 import edu.fiuba.algo3.modelo.unidades.veks.estado.EstadoVekMuerto;
+
+import java.util.List;
 
 public abstract class Vek extends Unidad {
 

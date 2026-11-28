@@ -1,13 +1,10 @@
 package edu.fiuba.algo3.modelo.partida;
 
-import java.util.List;
-
 import org.junit.jupiter.api.Test;
 
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
+import java.util.List;
+
+import static org.mockito.Mockito.*;
 
 public class FabricaDeVeksTest {
 

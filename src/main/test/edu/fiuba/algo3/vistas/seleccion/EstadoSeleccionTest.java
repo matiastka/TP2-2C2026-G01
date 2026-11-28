@@ -2,9 +2,9 @@ package edu.fiuba.algo3.vistas.seleccion;
 
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.terrenos.Suelo;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
-import edu.fiuba.algo3.modelo.terrenos.Suelo;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.mock;

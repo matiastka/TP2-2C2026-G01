@@ -1,10 +1,10 @@
 package edu.fiuba.algo3.modelo.unidades.movimientos;
 
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.tablero.BuscadorDeDestinos;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
+
+import java.util.List;
 
 public class AgregadorDeDestinos implements BuscadorDeDestinos {
 

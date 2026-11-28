@@ -13,6 +13,10 @@ public class AtaqueAEdificio extends AtaquePosible {
     }
 
     @Override
+    public void encontrarMech(Casilla casilla) {
+    }
+
+    @Override
     public void encontrarEdificio(Casilla casilla) {
         anotarseComoPosible();
     }

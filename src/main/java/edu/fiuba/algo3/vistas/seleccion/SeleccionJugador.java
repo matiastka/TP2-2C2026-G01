@@ -1,18 +1,16 @@
 package edu.fiuba.algo3.vistas.seleccion;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.partida.Partida;
-import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
-import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.vistas.VistaBarraEstado;
 import edu.fiuba.algo3.vistas.VistaPanelLateral;
 import edu.fiuba.algo3.vistas.VistaTablero;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class SeleccionJugador {
     private final Partida partida;

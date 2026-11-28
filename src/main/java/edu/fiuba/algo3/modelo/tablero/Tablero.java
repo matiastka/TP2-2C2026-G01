@@ -1,13 +1,12 @@
 package edu.fiuba.algo3.modelo.tablero;
 
-import java.util.Map;
-
-import edu.fiuba.algo3.modelo.unidades.Unidad;
-import edu.fiuba.algo3.modelo.unidades.veks.Vek;
-import java.util.ArrayList;
-import java.util.List;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.unidades.movimientos.Movimiento;
+import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 public class Tablero {
     private static final int CANTIDAD_DE_FILAS = 8;

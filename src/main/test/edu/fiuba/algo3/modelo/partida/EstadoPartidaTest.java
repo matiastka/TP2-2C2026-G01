@@ -1,10 +1,6 @@
 package edu.fiuba.algo3.modelo.partida;
 
-import edu.fiuba.algo3.modelo.partida.estado.Derrota;
-import edu.fiuba.algo3.modelo.partida.estado.EnJuego;
-import edu.fiuba.algo3.modelo.partida.estado.EstadoPartida;
-import edu.fiuba.algo3.modelo.partida.estado.ReceptorDeEstadoPartida;
-import edu.fiuba.algo3.modelo.partida.estado.Victoria;
+import edu.fiuba.algo3.modelo.partida.estado.*;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.mock;

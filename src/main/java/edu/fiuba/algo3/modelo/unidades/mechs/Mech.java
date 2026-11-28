@@ -12,7 +12,6 @@ import edu.fiuba.algo3.modelo.unidades.mechs.estado.turno.EstadoTurnoMech;
 import edu.fiuba.algo3.modelo.unidades.movimientos.MovimientoTerrestre;
 
 import java.util.List;
-import java.util.Optional;
 
 public abstract class Mech extends Unidad {
 

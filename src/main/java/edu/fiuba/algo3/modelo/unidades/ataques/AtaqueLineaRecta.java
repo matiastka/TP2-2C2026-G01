@@ -1,7 +1,5 @@
 package edu.fiuba.algo3.modelo.unidades.ataques;
 
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.EfectoImpacto;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
@@ -10,6 +8,8 @@ import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.unidades.ataques.proyectiles.ProyectilReal;
 import edu.fiuba.algo3.modelo.unidades.ataques.proyectiles.ProyectilSimulado;
 import edu.fiuba.algo3.modelo.unidades.ataques.proyectiles.ProyectilTrazador;
+
+import java.util.List;
 
 public class AtaqueLineaRecta implements Ataque {
     private final int danio;

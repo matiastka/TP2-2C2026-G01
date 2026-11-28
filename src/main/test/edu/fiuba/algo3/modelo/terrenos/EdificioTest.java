@@ -9,7 +9,8 @@ import edu.fiuba.algo3.modelo.tablero.RedElectrica;
 import edu.fiuba.algo3.modelo.unidades.movimientos.MovimientoTerrestre;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class EdificioTest {
 

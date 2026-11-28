@@ -1,11 +1,11 @@
 package edu.fiuba.algo3.modelo.partida;
 
+import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+import edu.fiuba.algo3.modelo.unidades.veks.ia.InteligenciaArtificialVek;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.unidades.veks.ia.InteligenciaArtificialVek;
-import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 
 public class Enjambre {
 

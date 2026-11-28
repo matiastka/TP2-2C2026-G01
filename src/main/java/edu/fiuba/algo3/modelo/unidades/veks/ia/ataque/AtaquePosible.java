@@ -1,12 +1,12 @@
 package edu.fiuba.algo3.modelo.unidades.veks.ia.ataque;
 
-import java.util.List;
-
 import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+
+import java.util.List;
 
 public abstract class AtaquePosible implements BuscadorDeObjetivos {
     private final Posicion destino;

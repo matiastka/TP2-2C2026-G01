@@ -1,7 +1,5 @@
 package edu.fiuba.algo3.vistas.componentes;
 
-import java.util.Optional;
-
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.ReceptorDeOcupante;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
