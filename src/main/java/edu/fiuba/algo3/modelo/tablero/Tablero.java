@@ -85,8 +85,10 @@ public class Tablero {
         }
         enCasilla(posicion).recibirTransito(transito);
     }
-    public boolean estaLibre(Posicion posicion){
-        return enCasilla(posicion).estaLibre();
+    public void ofrecerComoObjetivoEn(Posicion posicion, BuscadorDeObjetivos buscador) {
+        if (estaEnRango(posicion)) {
+            enCasilla(posicion).ofrecerComoObjetivo(buscador);
+        }
     }
     public void aplicarDanioEn(Posicion posicion ,int danio){
         if(estaEnRango(posicion)){

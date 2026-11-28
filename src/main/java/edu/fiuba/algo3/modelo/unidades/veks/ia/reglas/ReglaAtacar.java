@@ -17,8 +17,7 @@ public abstract class ReglaAtacar implements ReglaPrioridadVek {
         for (Posicion destino : posicionesAlcanzables) {
             for (Direccion direccion : Direccion.cardinales()) {
                 AtaquePosible ataque = crearAtaque(destino, direccion, ataquesPosibles);
-                vek.simularImpactoDesde(destino, direccion, tablero)
-                        .ifPresent(casilla -> casilla.ofrecerComoObjetivo(ataque));
+                vek.ofrecerObjetivoDesde(destino, direccion, tablero, ataque);
             }
         }
         if (ataquesPosibles.isEmpty()) {

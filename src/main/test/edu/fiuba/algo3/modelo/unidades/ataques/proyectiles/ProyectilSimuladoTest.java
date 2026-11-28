@@ -1,17 +1,17 @@
-
 package edu.fiuba.algo3.modelo.unidades.ataques.proyectiles;
 
 import edu.fiuba.algo3.modelo.mapa.LectorDeMapa;
-import edu.fiuba.algo3.modelo.tablero.Casilla;
+import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Este;
+import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Luciernaga;
 import org.junit.jupiter.api.Test;
 
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 public class ProyectilSimuladoTest {
 
@@ -20,85 +20,83 @@ public class ProyectilSimuladoTest {
     private static final String RUTA_MAPA_EDIFICIO = "src/main/test/edu/fiuba/algo3/modelo/mapa/mapa_edificio.txt";
 
     @Test
-    public void test01LanzarDesdeRegistraLaCasillaDelPrimerOcupanteEnLaTrayectoria() {
+    public void test01LanzarDesdeOfreceComoObjetivoAlPrimerMechDeLaTrayectoria() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(2, 0);
         Posicion posObjetivo = new Posicion(2, 3);
-        new Luciernaga().colocarseEn(posObjetivo, tablero);
-        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero);
+        new Combate().colocarseEn(posObjetivo, tablero);
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
+        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero, buscador);
 
         // Act
         proyectil.lanzarDesde(origen);
-        Optional<Casilla> resultado = proyectil.casillaImpactada();
 
         // Assert
-        assertEquals(Optional.of(tablero.enCasilla(posObjetivo)), resultado);
+        verify(buscador).encontrarMech(tablero.enCasilla(posObjetivo));
     }
 
     @Test
-    public void test02LanzarDesdeFrenaEnElPrimerOcupanteYNoRegistraAlSegundo() {
+    public void test02LanzarDesdeFrenaEnElPrimerOcupanteYNoOfreceAlMechDeAtras() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(2, 0);
-        Posicion posPrimero = new Posicion(2, 2);
-        Posicion posSegundo = new Posicion(2, 5);
-        new Luciernaga().colocarseEn(posPrimero, tablero);
-        new Luciernaga().colocarseEn(posSegundo, tablero);
-        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero);
+        new Luciernaga().colocarseEn(new Posicion(2, 2), tablero);
+        new Combate().colocarseEn(new Posicion(2, 5), tablero);
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
+        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero, buscador);
 
         // Act
         proyectil.lanzarDesde(origen);
-        Optional<Casilla> resultado = proyectil.casillaImpactada();
 
         // Assert
-        assertEquals(Optional.of(tablero.enCasilla(posPrimero)), resultado);
+        verifyNoInteractions(buscador);
     }
 
     @Test
-    public void test03LanzarDesdeRegistraLaCasillaDeUnaMontanaEnLaTrayectoria() {
+    public void test03LanzarDesdeFrenaEnUnaMontanaYNoOfreceAlMechDeAtras() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_MONTANA);
         Posicion origen = new Posicion(2, 0);
-        Posicion posMontana = new Posicion(2, 2);
-        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero);
+        new Combate().colocarseEn(new Posicion(2, 4), tablero);
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
+        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero, buscador);
 
         // Act
         proyectil.lanzarDesde(origen);
-        Optional<Casilla> resultado = proyectil.casillaImpactada();
 
         // Assert
-        assertEquals(Optional.of(tablero.enCasilla(posMontana)), resultado);
+        verifyNoInteractions(buscador);
     }
 
     @Test
-    public void test04LanzarDesdeRegistraLaCasillaDeUnEdificioEnLaTrayectoria() {
+    public void test04LanzarDesdeOfreceComoObjetivoAlEdificioDeLaTrayectoria() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_EDIFICIO);
         Posicion origen = new Posicion(3, 0);
         Posicion posEdificio = new Posicion(3, 3);
-        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero);
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
+        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero, buscador);
 
         // Act
         proyectil.lanzarDesde(origen);
-        Optional<Casilla> resultado = proyectil.casillaImpactada();
 
         // Assert
-        assertEquals(Optional.of(tablero.enCasilla(posEdificio)), resultado);
+        verify(buscador).encontrarEdificio(tablero.enCasilla(posEdificio));
     }
 
     @Test
-    public void test05LanzarDesdeDevuelveVacioCuandoLaTrayectoriaEstaDespejada() {
+    public void test05LanzarDesdeNoOfreceNadaCuandoLaTrayectoriaEstaDespejada() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(2, 0);
-        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero);
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
+        ProyectilSimulado proyectil = new ProyectilSimulado(new Este(), tablero, buscador);
 
         // Act
         proyectil.lanzarDesde(origen);
-        Optional<Casilla> resultado = proyectil.casillaImpactada();
 
         // Assert
-        assertEquals(Optional.empty(), resultado);
+        verifyNoInteractions(buscador);
     }
 }

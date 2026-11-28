@@ -2,19 +2,22 @@
 package edu.fiuba.algo3.modelo.unidades.ataques;
 
 import edu.fiuba.algo3.modelo.mapa.LectorDeMapa;
-import edu.fiuba.algo3.modelo.tablero.Casilla;
+import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Este;
 import edu.fiuba.algo3.modelo.unidades.ataques.efectos.EfectoEmpujar;
 import edu.fiuba.algo3.modelo.unidades.ataques.efectos.EfectoNulo;
+import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Luciernaga;
 import org.junit.jupiter.api.Test;
 
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 public class AtaqueArtilleriaTest {
 
@@ -134,31 +137,34 @@ public class AtaqueArtilleriaTest {
     }
 
     @Test
-    public void test08CasillaImpactadaDesdeDevuelveLaCasillaALaDistanciaIndicada() {
+    public void test08OfrecerObjetivoDesdeOfreceAlMechALaDistanciaIndicada() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(4, 0);
         Posicion destino = new Posicion(4, 4);
+        new Combate().colocarseEn(destino, tablero);
         Ataque ataque = new AtaqueArtilleria(1, 4, new EfectoNulo());
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
 
         // Act
-        Optional<Casilla> resultado = ataque.casillaImpactadaDesde(origen, new Este(), tablero);
+        ataque.ofrecerObjetivoDesde(origen, new Este(), tablero, buscador);
 
         // Assert
-        assertEquals(Optional.of(tablero.enCasilla(destino)), resultado);
+        verify(buscador).encontrarMech(tablero.enCasilla(destino));
     }
 
     @Test
-    public void test09CasillaImpactadaDesdeDevuelveVacioSiLaDistanciaExcedeElTablero() {
+    public void test09OfrecerObjetivoDesdeNoOfreceNadaSiLaDistanciaExcedeElTablero() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(4, 5);
         Ataque ataque = new AtaqueArtilleria(1, 4, new EfectoNulo());
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
 
         // Act
-        Optional<Casilla> resultado = ataque.casillaImpactadaDesde(origen, new Este(), tablero);
+        ataque.ofrecerObjetivoDesde(origen, new Este(), tablero, buscador);
 
         // Assert
-        assertEquals(Optional.empty(), resultado);
+        verifyNoInteractions(buscador);
     }
 }

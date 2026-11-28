@@ -12,8 +12,6 @@ import edu.fiuba.algo3.modelo.unidades.movimientos.MovimientoTerrestre;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -52,29 +50,31 @@ public class TableroTest {
     }
 
     @Test
-    public void test03UnaCasillaSinOcupanteEstaLibre() {
-        // Arrange
-        Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
-
-        // Act
-        boolean libre = tablero.estaLibre(new Posicion(3, 3));
-
-        // Assert
-        assertTrue(libre);
-    }
-
-    @Test
-    public void test04UnaCasillaConUnMechNoEstaLibre() {
+    public void test03UnaCasillaConUnMechSeOfreceComoObjetivoDeMech() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion posicion = new Posicion(3, 3);
         new Combate().colocarseEn(posicion, tablero);
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
 
         // Act
-        boolean libre = tablero.estaLibre(posicion);
+        tablero.ofrecerComoObjetivoEn(posicion, buscador);
 
         // Assert
-        assertFalse(libre);
+        verify(buscador).encontrarMech(tablero.enCasilla(posicion));
+    }
+
+    @Test
+    public void test04OfrecerComoObjetivoFueraDelTableroNoHaceNada() {
+        // Arrange
+        Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
+
+        // Act
+        tablero.ofrecerComoObjetivoEn(new Posicion(8, 0), buscador);
+
+        // Assert
+        verifyNoInteractions(buscador);
     }
 
     @Test

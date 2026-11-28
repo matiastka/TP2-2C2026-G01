@@ -2,20 +2,23 @@
 package edu.fiuba.algo3.modelo.unidades.ataques;
 
 import edu.fiuba.algo3.modelo.mapa.LectorDeMapa;
-import edu.fiuba.algo3.modelo.tablero.Casilla;
+import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Este;
 import edu.fiuba.algo3.modelo.unidades.ataques.efectos.EfectoEmpujar;
 import edu.fiuba.algo3.modelo.unidades.ataques.efectos.EfectoNulo;
+import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Luciernaga;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 public class AtaqueLineaRectaTest {
 
@@ -89,48 +92,51 @@ public class AtaqueLineaRectaTest {
     }
 
     @Test
-    public void test05CasillaImpactadaDesdeDevuelveLaCasillaDelPrimerOcupante() {
+    public void test05OfrecerObjetivoDesdeOfreceAlPrimerMechDeLaLinea() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(2, 0);
         Posicion posObjetivo = new Posicion(2, 3);
-        new Luciernaga().colocarseEn(posObjetivo, tablero);
+        new Combate().colocarseEn(posObjetivo, tablero);
         Ataque ataque = new AtaqueLineaRecta(1, new EfectoNulo());
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
 
         // Act
-        Optional<Casilla> resultado = ataque.casillaImpactadaDesde(origen, new Este(), tablero);
+        ataque.ofrecerObjetivoDesde(origen, new Este(), tablero, buscador);
 
         // Assert
-        assertEquals(Optional.of(tablero.enCasilla(posObjetivo)), resultado);
+        verify(buscador).encontrarMech(tablero.enCasilla(posObjetivo));
     }
 
     @Test
-    public void test06CasillaImpactadaDesdeDevuelveLaCasillaDeUnaMontanaEnLaTrayectoria() {
+    public void test06OfrecerObjetivoDesdeNoOfreceAlMechQueEstaDetrasDeUnaMontana() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_MONTANA);
         Posicion origen = new Posicion(2, 0);
-        Posicion posMontana = new Posicion(2, 2);
+        new Combate().colocarseEn(new Posicion(2, 4), tablero);
         Ataque ataque = new AtaqueLineaRecta(1, new EfectoNulo());
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
 
         // Act
-        Optional<Casilla> resultado = ataque.casillaImpactadaDesde(origen, new Este(), tablero);
+        ataque.ofrecerObjetivoDesde(origen, new Este(), tablero, buscador);
 
         // Assert
-        assertEquals(Optional.of(tablero.enCasilla(posMontana)), resultado);
+        verifyNoInteractions(buscador);
     }
 
     @Test
-    public void test07CasillaImpactadaDesdeDevuelveVacioSiLaLineaEstaDespejada() {
+    public void test07OfrecerObjetivoDesdeNoOfreceNadaSiLaLineaEstaDespejada() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(2, 0);
         Ataque ataque = new AtaqueLineaRecta(1, new EfectoNulo());
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
 
         // Act
-        Optional<Casilla> resultado = ataque.casillaImpactadaDesde(origen, new Este(), tablero);
+        ataque.ofrecerObjetivoDesde(origen, new Este(), tablero, buscador);
 
         // Assert
-        assertEquals(Optional.empty(), resultado);
+        verifyNoInteractions(buscador);
     }
 
     @Test
@@ -147,5 +153,19 @@ public class AtaqueLineaRectaTest {
 
         // Assert
         assertEquals(List.of(new Posicion(2, 1), new Posicion(2, 2), new Posicion(2, 3)), amenazadas);
+    }
+
+    @Test
+    public void test09LasPosicionesAmenazadasFrenanEnUnaMontana() {
+        // Arrange
+        Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_MONTANA);
+        Posicion origen = new Posicion(2, 0);
+        Ataque ataque = new AtaqueLineaRecta(1, new EfectoNulo());
+
+        // Act
+        List<Posicion> amenazadas = ataque.posicionesAmenazadasDesde(origen, new Este(), tablero);
+
+        // Assert
+        assertEquals(List.of(new Posicion(2, 1), new Posicion(2, 2)), amenazadas);
     }
 }
