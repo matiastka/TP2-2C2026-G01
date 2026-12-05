@@ -11,6 +11,6 @@ public class ReglaAtacarMech extends ReglaAtacar {
 
     @Override
     public AtaquePosible crearAtaque(Posicion destino, Direccion direccion, List<AtaquePosible> ataquesPosibles) {
-        return new AtaqueAMech(destino, direccion, ataquesPosibles);   // o new AtaqueAMech(...)
+        return new AtaqueAMech(destino, direccion, ataquesPosibles);
     }
 }

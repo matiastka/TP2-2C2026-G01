@@ -11,6 +11,6 @@ public class ReglaAtacarEdificio extends ReglaAtacar {
 
     @Override
     protected AtaquePosible crearAtaque(Posicion destino, Direccion direccion, List<AtaquePosible> ataquesPosibles) {
-        return new AtaqueAEdificio(destino, direccion, ataquesPosibles);   // o new AtaqueAMech(...)
+        return new AtaqueAEdificio(destino, direccion, ataquesPosibles);
     }
 }
