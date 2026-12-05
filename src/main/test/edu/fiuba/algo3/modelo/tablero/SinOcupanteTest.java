@@ -1,9 +1,10 @@
+
 package edu.fiuba.algo3.modelo.tablero;
 
+import edu.fiuba.algo3.modelo.terrenos.Suelo;
 import org.junit.jupiter.api.Test;
 
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.*;
 
 public class SinOcupanteTest {
 
@@ -19,5 +20,47 @@ public class SinOcupanteTest {
 
         // Assert
         verify(casilla).recibirTransitoEnTerreno(transito);
+    }
+
+    @Test
+    public void test02SinOcupanteRecibirDanioNoModificaSuEstado() {
+        // Arrange
+        Ocupante sinOcupante = new SinOcupante();
+        ReceptorDeOcupante receptor = mock(ReceptorDeOcupante.class);
+
+        // Act
+        sinOcupante.recibirDanio(5);
+        sinOcupante.entregarseA(receptor);
+
+        // Assert
+        verify(receptor).recibirSinOcupante();
+    }
+
+    @Test
+    public void test03SinOcupanteCaerEnAguaNoModificaSuEstado() {
+        // Arrange
+        Ocupante sinOcupante = new SinOcupante();
+        ReceptorDeOcupante receptor = mock(ReceptorDeOcupante.class);
+
+        // Act
+        sinOcupante.caerEnAgua();
+        sinOcupante.entregarseA(receptor);
+
+        // Assert
+        verify(receptor).recibirSinOcupante();
+    }
+
+    @Test
+    public void test04SinOcupanteNoSeOfreceComoObjetivo() {
+        // Arrange
+        Ocupante sinOcupante = new SinOcupante();
+        Casilla casilla = new Casilla(new Suelo(), new Posicion(0, 0));
+        BuscadorDeObjetivos buscador = mock(BuscadorDeObjetivos.class);
+
+        // Act
+        sinOcupante.ofrecerComoObjetivo(buscador, casilla);
+
+        // Assert
+        verifyNoInteractions(buscador);
     }
 }
