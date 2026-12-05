@@ -159,12 +159,12 @@ public abstract class Unidad extends SujetoObservable implements Ocupante {
     public void ofrecerParaEmergencia(BuscadorDeEmergencias buscador, Casilla casilla) {
     }
 
-    public boolean retirarseSiEstaDestruida(Tablero tablero) {
+    public void retirarseSiEstaDestruida(Tablero tablero, GrupoDeUnidades grupo) {
         if (this.vida > 0) {
-            return false;
+            return;
         }
         tablero.desOcuparCasilla(this.posicion);
-        return true;
+        grupo.retirar(this);
     }
 
 
