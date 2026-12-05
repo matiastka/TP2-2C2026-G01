@@ -11,8 +11,14 @@ import java.util.List;
 
 public abstract class ReglaAtacar implements ReglaPrioridadVek {
 
+    private final ReglaPrioridadVek siguiente;
+
+    protected ReglaAtacar(ReglaPrioridadVek siguiente) {
+        this.siguiente = siguiente;
+    }
+
     @Override
-    public boolean intentarEjecutar(Vek vek, List<Posicion> posicionesAlcanzables, Tablero tablero) {
+    public void ejecutar(Vek vek, List<Posicion> posicionesAlcanzables, Tablero tablero) {
         List<AtaquePosible> ataquesPosibles = new ArrayList<>();
         for (Posicion destino : posicionesAlcanzables) {
             for (Direccion direccion : Direccion.cardinales()) {
@@ -21,10 +27,10 @@ public abstract class ReglaAtacar implements ReglaPrioridadVek {
             }
         }
         if (ataquesPosibles.isEmpty()) {
-            return false;
+            this.siguiente.ejecutar(vek, posicionesAlcanzables, tablero);
+            return;
         }
         ataquesPosibles.get(0).ejecutarCon(vek, tablero);
-        return true;
     }
 
     protected abstract AtaquePosible crearAtaque(Posicion destino, Direccion direccion, List<AtaquePosible> ataquesPosibles);
