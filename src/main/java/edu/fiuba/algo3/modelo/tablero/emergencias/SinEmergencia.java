@@ -12,7 +12,7 @@ public class SinEmergencia implements Emergencia {
     }
 
     @Override
-    public boolean estaActiva() {
-        return false;
+    public void entregarseA(ReceptorDeEmergencia receptor) {
+        receptor.recibirSinEmergencia();
     }
 }

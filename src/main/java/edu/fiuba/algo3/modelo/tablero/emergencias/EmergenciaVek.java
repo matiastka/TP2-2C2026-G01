@@ -21,8 +21,8 @@ public class EmergenciaVek implements Emergencia {
     }
 
     @Override
-    public boolean estaActiva() {
-        return true;
+    public void entregarseA(ReceptorDeEmergencia receptor) {
+        receptor.recibirEmergenciaVek();
     }
 
     public List<Vek> emergerEn(Casilla casilla, Tablero tablero) {
