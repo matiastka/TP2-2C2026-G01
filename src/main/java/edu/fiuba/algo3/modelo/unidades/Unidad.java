@@ -69,11 +69,6 @@ public abstract class Unidad extends SujetoObservable implements Ocupante {
 
     public abstract String obtenerNombre();
 
-    @Override
-    public boolean ocupaCasilla() {
-        return true;
-    }
-
     public Posicion obtenerPosicion() {
         return posicion;
     }

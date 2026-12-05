@@ -12,8 +12,6 @@ public interface Ocupante {
 
     void quitarObservador(Observador observador);
 
-    boolean ocupaCasilla();
-
     void recibirDanio(int danio);
 
     void caerEnAgua();

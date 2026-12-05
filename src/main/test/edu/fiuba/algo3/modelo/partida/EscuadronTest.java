@@ -11,6 +11,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class EscuadronTest {
 
@@ -59,8 +60,10 @@ public class EscuadronTest {
 
         // Act
         escuadron.retirarDestruidos(tablero);
+        Combate otraUnidad = new Combate();
+        otraUnidad.colocarseEn(posicion, tablero);
 
         // Assert
-        assertTrue(tablero.enCasilla(posicion).estaLibre());
+        assertEquals(posicion, otraUnidad.obtenerPosicion());
     }
 }

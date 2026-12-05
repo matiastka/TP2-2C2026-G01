@@ -22,10 +22,6 @@ public class Casilla extends SujetoObservable {
         this.emergencia = new SinEmergencia();
     }
 
-    public boolean estaLibre(){
-        return !this.ocupante.ocupaCasilla();
-    }
-
     public void ocupar(Ocupante ocupante){
         this.ocupante = ocupante;
         notificarObservadores();

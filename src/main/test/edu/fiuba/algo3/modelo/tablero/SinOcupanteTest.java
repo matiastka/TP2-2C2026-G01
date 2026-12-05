@@ -1,21 +1,23 @@
-
 package edu.fiuba.algo3.modelo.tablero;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 public class SinOcupanteTest {
 
     @Test
-    public void test01SinOcupanteNoOcupaLaCasilla() {
+    public void test01SinOcupanteDejaQueElTerrenoRecibaElTransito() {
         // Arrange
         Ocupante sinOcupante = new SinOcupante();
+        Casilla casilla = mock(Casilla.class);
+        Transito transito = mock(Transito.class);
 
         // Act
-        boolean ocupaCasilla = sinOcupante.ocupaCasilla();
+        sinOcupante.recibirTransito(transito, casilla);
 
         // Assert
-        assertFalse(ocupaCasilla);
+        verify(casilla).recibirTransitoEnTerreno(transito);
     }
 }

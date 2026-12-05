@@ -61,9 +61,11 @@ public class CombateTest {
 
         // Act
         mechCombate.moverA(posicionMechDestino, tablero);
+        Combate otraUnidad = new Combate();
+        otraUnidad.colocarseEn(posicionMechOrigen, tablero);
 
         // Assert
-        assertTrue(tablero.enCasilla(posicionMechOrigen).estaLibre());
+        assertEquals(posicionMechOrigen, otraUnidad.obtenerPosicion());
     }
 
     @Test
@@ -191,9 +193,11 @@ public class CombateTest {
 
         // Act
         mechCombate.atacarA(posicionVekOrigen, tablero);
+        Combate otraUnidad = new Combate();
+        otraUnidad.colocarseEn(posicionVekOrigen, tablero);
 
         // Assert
-        assertTrue(tablero.enCasilla(posicionVekOrigen).estaLibre());
+        assertEquals(posicionVekOrigen, otraUnidad.obtenerPosicion());
     }
 
     @Test

@@ -10,7 +10,6 @@ import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SinEmergenciaTest {
 
@@ -25,9 +24,11 @@ public class SinEmergenciaTest {
 
         // Act
         sinEmergencia.resolver(casilla, tablero);
+        Combate otraUnidad = new Combate();
+        otraUnidad.colocarseEn(new Posicion(3, 3), tablero);
 
         // Assert
-        assertTrue(casilla.estaLibre());
+        assertEquals(new Posicion(3, 3), otraUnidad.obtenerPosicion());
     }
 
     @Test

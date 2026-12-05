@@ -1,8 +1,10 @@
 package edu.fiuba.algo3.modelo.mapa;
 
+import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.TableroInvalidoException;
+import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Canon;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import org.junit.jupiter.api.Test;
 
@@ -10,7 +12,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LectorDeMisionTest {
 
@@ -26,7 +27,7 @@ public class LectorDeMisionTest {
         Partida partida = lector.leer(RUTA_MISION_SIMPLE);
 
         // Assert
-        assertTrue(partida.obtenerTablero().enCasilla(new Posicion(7, 7)).obtenerOcupante().ocupaCasilla());
+        assertThrows(AccionInvalidaException.class, () -> new Canon().colocarseEn(new Posicion(7, 7), partida.obtenerTablero()));
     }
 
     @Test
