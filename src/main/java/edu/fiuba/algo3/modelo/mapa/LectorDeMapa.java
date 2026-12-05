@@ -12,10 +12,10 @@ import java.util.List;
 public class LectorDeMapa {
 
     public Tablero leer(String ruta) {
-        return new ConstructorTablero().construir(leerFilas(ruta));
+        return new ConstructorTablero().construir(leerContenido(ruta).terreno());
     }
 
-    private List<String> leerFilas(String ruta) {
+    ContenidoDeMapa leerContenido(String ruta) {
         try {
             List<String> filas = new ArrayList<>();
             for (String linea : Files.readAllLines(Paths.get(ruta))) {
@@ -24,7 +24,7 @@ public class LectorDeMapa {
                     filas.add(fila);
                 }
             }
-            return filas;
+            return new ContenidoDeMapa(filas);
         } catch (IOException e) {
             throw new TableroInvalidoException("No se pudo leer el mapa: " + ruta);
         }
