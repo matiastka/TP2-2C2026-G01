@@ -15,4 +15,6 @@ public interface Movimiento {
     void caerEnAgua(Unidad unidad);
 
     void agregarSiPuedeTerminarEn(Casilla casilla, List<Posicion> destinos);
+
+    void validarDestino(Posicion destino, Tablero tablero);
 }

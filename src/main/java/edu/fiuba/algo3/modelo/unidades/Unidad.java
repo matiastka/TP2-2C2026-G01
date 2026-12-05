@@ -48,6 +48,7 @@ public abstract class Unidad extends SujetoObservable implements Ocupante {
     }
 
     public void colocarseEn(Posicion posicion, Tablero tablero) {
+        this.movimiento.validarDestino(posicion, tablero);
         tablero.ocuparCasilla(posicion, this);
         this.posicion = posicion;
     }
