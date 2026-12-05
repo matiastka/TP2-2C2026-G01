@@ -8,7 +8,7 @@ public class EstadoSano implements EstadoSalud{
     }
 
     @Override
-    public boolean estaContaminado() {
-        return false;
+    public String obtenerDescripcion() {
+        return "Sano";
     }
 }

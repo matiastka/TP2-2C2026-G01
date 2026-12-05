@@ -29,6 +29,10 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
             "Saltador", "S",
             "Avispon", "V"
     );
+    private static final Map<String, String> MARCAS_DE_SALUD = Map.of(
+            "Sano", "",
+            "Contaminado", "*"
+    );
 
     private final Casilla casilla;
     private Ocupante ocupanteAnterior;
@@ -143,10 +147,8 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
 
     private void dibujarUnidad(Unidad unidad) {
         String identificador = IDENTIFICADORES_DE_UNIDAD.get(unidad.obtenerNombre());
-        this.identificador.setText(identificador);
+        String marcaDeSalud = MARCAS_DE_SALUD.get(unidad.obtenerDescripcionSalud());
+        this.identificador.setText(identificador + marcaDeSalud);
         this.vida.setText(String.valueOf(unidad.obtenerVida()));
-        if (unidad.estaContaminado()) {
-            this.identificador.setText(identificador + "*");
-        }
     }
 }

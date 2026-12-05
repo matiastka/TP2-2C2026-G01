@@ -91,10 +91,6 @@ public class TarjetaUnidad extends VBox implements ReceptorDeOcupante {
     private void mostrarUnidad(String tipo, Unidad unidadSeleccionada) {
         this.unidad.setText("Unidad: " + tipo + " " + unidadSeleccionada.obtenerNombre());
         this.vida.setText("Vida: " + unidadSeleccionada.obtenerVida());
-        String estadoSalud = "Sano";
-        if (unidadSeleccionada.estaContaminado()) {
-            estadoSalud = "Contaminado";
-        }
-        this.salud.setText("Estado: " + estadoSalud);
+        this.salud.setText("Estado: " + unidadSeleccionada.obtenerDescripcionSalud());
     }
 }

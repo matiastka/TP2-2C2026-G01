@@ -121,8 +121,8 @@ public abstract class Unidad extends SujetoObservable implements Ocupante {
         return this.estadoSalud;
     }
 
-    public boolean estaContaminado() {
-        return this.estadoSalud.estaContaminado();
+    public String obtenerDescripcionSalud() {
+        return this.estadoSalud.obtenerDescripcion();
     }
 
     protected void establecerEstadoSalud(EstadoSalud estado) {
