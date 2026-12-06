@@ -2,8 +2,8 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.Observador;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.modelo.tablero.Ocupante;
-import edu.fiuba.algo3.modelo.tablero.ReceptorDeOcupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.ReceptorDeOcupante;
 import edu.fiuba.algo3.modelo.tablero.emergencias.ReceptorDeEmergencia;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;

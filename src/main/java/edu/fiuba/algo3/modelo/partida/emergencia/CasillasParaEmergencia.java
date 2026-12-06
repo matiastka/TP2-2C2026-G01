@@ -1,6 +1,6 @@
-package edu.fiuba.algo3.modelo.partida;
+package edu.fiuba.algo3.modelo.partida.emergencia;
 
-import edu.fiuba.algo3.modelo.tablero.BuscadorDeEmergencias;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeEmergencias;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 

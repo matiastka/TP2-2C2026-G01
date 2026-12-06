@@ -1,11 +1,15 @@
 package edu.fiuba.algo3.modelo.mapa;
 
-import edu.fiuba.algo3.modelo.tablero.*;
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+
+import edu.fiuba.algo3.modelo.excepciones.TableroInvalidoException;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
 
 public class LectorDeMapaTest {
 

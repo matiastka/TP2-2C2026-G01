@@ -1,10 +1,10 @@
 
 package edu.fiuba.algo3.modelo.terrenos;
 
-import edu.fiuba.algo3.modelo.partida.CasillasParaEmergencia;
-import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.partida.emergencia.CasillasParaEmergencia;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.modelo.tablero.Ocupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Transito;
 import org.junit.jupiter.api.Test;

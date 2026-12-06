@@ -3,7 +3,7 @@ package edu.fiuba.algo3.modelo.unidades.veks.ia;
 import java.util.ArrayList;
 import java.util.List;
 
-import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 

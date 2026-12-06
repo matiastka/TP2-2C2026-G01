@@ -2,6 +2,10 @@
 package edu.fiuba.algo3.modelo.tablero;
 
 import edu.fiuba.algo3.modelo.terrenos.Suelo;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.ReceptorDeOcupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.SinOcupante;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.*;

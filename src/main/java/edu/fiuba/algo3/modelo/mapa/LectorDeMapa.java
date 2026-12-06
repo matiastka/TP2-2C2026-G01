@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.modelo.mapa;
 
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.tablero.TableroInvalidoException;
+import edu.fiuba.algo3.modelo.excepciones.TableroInvalidoException;
 
 import java.io.IOException;
 import java.nio.file.Files;

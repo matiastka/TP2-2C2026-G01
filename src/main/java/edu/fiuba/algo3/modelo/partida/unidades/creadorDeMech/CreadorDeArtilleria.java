@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.partida;
+package edu.fiuba.algo3.modelo.partida.unidades.creadorDeMech;
 
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Artilleria;

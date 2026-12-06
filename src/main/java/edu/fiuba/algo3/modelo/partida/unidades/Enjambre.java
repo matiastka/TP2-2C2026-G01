@@ -1,13 +1,13 @@
-package edu.fiuba.algo3.modelo.partida;
+package edu.fiuba.algo3.modelo.partida.unidades;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.GrupoDeUnidades;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.InteligenciaArtificialVek;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class Enjambre implements GrupoDeUnidades {
 

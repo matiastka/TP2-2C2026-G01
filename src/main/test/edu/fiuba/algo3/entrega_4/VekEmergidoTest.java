@@ -2,8 +2,8 @@
 package edu.fiuba.algo3.entrega_4;
 
 import edu.fiuba.algo3.modelo.mapa.LectorDeMapa;
-import edu.fiuba.algo3.modelo.partida.FabricaDeVeks;
-import edu.fiuba.algo3.modelo.partida.GeneradorDeEmergencias;
+import edu.fiuba.algo3.modelo.partida.unidades.creadorDeVeks.FabricaDeVeks;
+import edu.fiuba.algo3.modelo.partida.emergencia.GeneradorDeEmergencias;
 import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;

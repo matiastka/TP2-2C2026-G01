@@ -1,7 +1,8 @@
-package edu.fiuba.algo3.modelo.partida;
+package edu.fiuba.algo3.modelo.partida.emergencia;
 
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.partida.unidades.creadorDeVeks.FabricaDeVeks;
 
 import java.util.List;
 

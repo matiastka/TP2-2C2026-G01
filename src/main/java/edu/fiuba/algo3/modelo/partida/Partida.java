@@ -2,6 +2,9 @@ package edu.fiuba.algo3.modelo.partida;
 
 import edu.fiuba.algo3.modelo.SujetoObservable;
 import edu.fiuba.algo3.modelo.partida.estado.*;
+import edu.fiuba.algo3.modelo.partida.emergencia.GeneradorDeEmergencias;
+import edu.fiuba.algo3.modelo.partida.unidades.Enjambre;
+import edu.fiuba.algo3.modelo.partida.unidades.Escuadron;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;

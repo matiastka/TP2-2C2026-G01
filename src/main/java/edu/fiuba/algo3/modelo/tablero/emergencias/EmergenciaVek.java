@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.modelo.tablero.emergencias;
 
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.modelo.tablero.Ocupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import java.util.List;

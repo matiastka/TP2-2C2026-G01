@@ -5,6 +5,13 @@ import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.tablero.emergencias.Emergencia;
 import edu.fiuba.algo3.modelo.tablero.emergencias.EmergenciaVek;
 import edu.fiuba.algo3.modelo.tablero.emergencias.SinEmergencia;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeDestinos;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeEmergencias;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.SinOcupante;
+import edu.fiuba.algo3.modelo.terrenos.Terreno;
+import edu.fiuba.algo3.modelo.unidades.ataques.efectos.EfectoImpacto;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 
 import java.util.List;

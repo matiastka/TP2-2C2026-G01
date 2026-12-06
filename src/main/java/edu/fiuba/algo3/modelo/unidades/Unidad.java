@@ -3,13 +3,17 @@ package edu.fiuba.algo3.modelo.unidades;
 import edu.fiuba.algo3.modelo.SujetoObservable;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeEmergencias;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.tablero.emergencias.EmergenciaVek;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.unidades.estados.EstadoContaminado;
 import edu.fiuba.algo3.modelo.unidades.estados.EstadoSalud;
 import edu.fiuba.algo3.modelo.unidades.estados.EstadoSano;
 import edu.fiuba.algo3.modelo.unidades.movimientos.Movimiento;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+import edu.fiuba.algo3.modelo.unidades.ataques.efectos.EfectoImpacto;
 
 import java.util.List;
 

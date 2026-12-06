@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.modelo.partida;
 
+import edu.fiuba.algo3.modelo.partida.unidades.creadorDeVeks.CreadorDeVek;
+import edu.fiuba.algo3.modelo.partida.unidades.creadorDeVeks.FabricaDeVeks;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

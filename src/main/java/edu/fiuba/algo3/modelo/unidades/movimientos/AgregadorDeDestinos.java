@@ -1,6 +1,6 @@
 package edu.fiuba.algo3.modelo.unidades.movimientos;
 
-import edu.fiuba.algo3.modelo.tablero.BuscadorDeDestinos;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeDestinos;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 

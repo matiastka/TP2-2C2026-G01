@@ -1,12 +1,21 @@
 package edu.fiuba.algo3.modelo.mapa;
 
-import edu.fiuba.algo3.modelo.tablero.*;
-import edu.fiuba.algo3.modelo.terrenos.*;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+
+import edu.fiuba.algo3.modelo.excepciones.TableroInvalidoException;
+import edu.fiuba.algo3.modelo.tablero.Casilla;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.RedElectrica;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.terrenos.Acido;
+import edu.fiuba.algo3.modelo.terrenos.Agua;
+import edu.fiuba.algo3.modelo.terrenos.Edificio;
+import edu.fiuba.algo3.modelo.terrenos.Montana;
+import edu.fiuba.algo3.modelo.terrenos.Suelo;
+import edu.fiuba.algo3.modelo.terrenos.Terreno;
 
 public class ConstructorTablero {
 
