@@ -11,6 +11,8 @@ import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -67,9 +69,10 @@ public class MisionPredefinidaTest {
 
         // Act
         partida.terminarFaseJugador();
+        List<Vek> veks = partida.obtenerVeks();
+        Vek primerVekEmergido = veks.get(veks.size() - 1);
 
         // Assert
-        Vek primerVekEmergido = partida.obtenerVeks().get(3);
         assertEquals("Saltador", primerVekEmergido.obtenerNombre());
     }
 }

@@ -70,19 +70,19 @@ public class AtaqueCuerpoACuerpoTest {
     }
 
     @Test
-    public void test04EjecutarHaciaFueraDelTableroNoDaniaAOtraUnidad() {
+    public void test04EjecutarHaciaFueraDelTableroNoDaniaALaUnidadDeAtras() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(0, 0);
-        Vek unidadCercana = new Luciernaga();
-        unidadCercana.colocarseEn(new Posicion(0, 1), tablero);
+        Vek unidadDeAtras = new Luciernaga();
+        unidadDeAtras.colocarseEn(new Posicion(1, 0), tablero);
         Ataque ataque = new AtaqueCuerpoACuerpo(2, new EfectoNulo());
 
         // Act
         ataque.ejecutar(origen, new Norte(), tablero);
 
         // Assert
-        assertEquals(3, unidadCercana.obtenerVida());
+        assertEquals(3, unidadDeAtras.obtenerVida());
     }
 
     @Test

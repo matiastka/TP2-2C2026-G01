@@ -32,9 +32,9 @@ public class VekEmergidoTest {
 
         // Act
         partida.terminarFaseJugador();
+        Vek vekEmergido = partida.obtenerVeks().get(0);
 
         // Assert
-        Vek vekEmergido = partida.obtenerVeks().get(0);
         assertTrue(vekEmergido.obtenerPosicionesAmenazadas(tablero).contains(posicionMech));
     }
 }
