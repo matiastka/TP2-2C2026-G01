@@ -2,13 +2,14 @@ package edu.fiuba.algo3.vistas.componentes;
 
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.ReceptorDeOcupante;
+import edu.fiuba.algo3.modelo.tablero.emergencias.ReceptorDeEmergencia;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
-public class TarjetaUnidad extends VBox implements ReceptorDeOcupante {
+public class TarjetaUnidad extends VBox implements ReceptorDeOcupante, ReceptorDeEmergencia {
     private final Label casilla;
     private final Label unidad;
     private final Label terreno;
@@ -59,10 +60,7 @@ public class TarjetaUnidad extends VBox implements ReceptorDeOcupante {
         this.ataque.setText("Ataque: -");
 
         casillaSeleccionada.obtenerOcupante().entregarseA(this);
-
-        if (casillaSeleccionada.obtenerEmergencia().estaActiva()) {
-            this.unidad.setText(this.unidad.getText() + " | Emergencia");
-        }
+        casillaSeleccionada.obtenerEmergencia().entregarseA(this);
     }
 
     private Label crearEtiqueta() {
@@ -88,13 +86,18 @@ public class TarjetaUnidad extends VBox implements ReceptorDeOcupante {
     public void recibirSinOcupante() {
     }
 
+    @Override
+    public void recibirEmergenciaVek() {
+        this.unidad.setText(this.unidad.getText() + " | Emergencia");
+    }
+
+    @Override
+    public void recibirSinEmergencia() {
+    }
+
     private void mostrarUnidad(String tipo, Unidad unidadSeleccionada) {
         this.unidad.setText("Unidad: " + tipo + " " + unidadSeleccionada.obtenerNombre());
         this.vida.setText("Vida: " + unidadSeleccionada.obtenerVida());
-        String estadoSalud = "Sano";
-        if (unidadSeleccionada.estaContaminado()) {
-            estadoSalud = "Contaminado";
-        }
-        this.salud.setText("Estado: " + estadoSalud);
+        this.salud.setText("Estado: " + unidadSeleccionada.obtenerDescripcionSalud());
     }
 }

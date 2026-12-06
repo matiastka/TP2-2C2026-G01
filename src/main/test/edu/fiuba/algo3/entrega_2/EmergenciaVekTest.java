@@ -26,9 +26,11 @@ public class EmergenciaVekTest {
 
         // Act
         tablero.anunciarEmergencia(posicion, vek);
+        Combate otraUnidad = new Combate();
+        otraUnidad.colocarseEn(posicion, tablero);
 
         // Assert
-        assertTrue(tablero.enCasilla(posicion).estaLibre());
+        assertEquals(posicion, otraUnidad.obtenerPosicion());
     }
 
     @Test

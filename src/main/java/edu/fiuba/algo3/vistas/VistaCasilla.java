@@ -4,6 +4,7 @@ import edu.fiuba.algo3.modelo.Observador;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Ocupante;
 import edu.fiuba.algo3.modelo.tablero.ReceptorDeOcupante;
+import edu.fiuba.algo3.modelo.tablero.emergencias.ReceptorDeEmergencia;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
@@ -13,7 +14,7 @@ import javafx.scene.layout.StackPane;
 
 import java.util.Map;
 
-public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcupante {
+public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcupante, ReceptorDeEmergencia {
     private static final Map<String, String> ESTILOS_DE_TERRENO = Map.of(
             "Suelo", "-fx-background-color: #81c784;",
             "Agua", "-fx-background-color: #64b5f6;",
@@ -28,6 +29,10 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
             "Luciernaga", "L",
             "Saltador", "S",
             "Avispon", "V"
+    );
+    private static final Map<String, String> MARCAS_DE_SALUD = Map.of(
+            "Sano", "",
+            "Contaminado", "*"
     );
 
     private final Casilla casilla;
@@ -83,10 +88,7 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
         this.emergencia.setText("");
         this.estiloTerreno = ESTILOS_DE_TERRENO.get(this.casilla.obtenerTerreno().obtenerNombre());
         this.casilla.obtenerOcupante().entregarseA(this);
-        this.emergenciaActiva = this.casilla.obtenerEmergencia().estaActiva();
-        if (this.emergenciaActiva) {
-            this.emergencia.setText("⚠");
-        }
+        this.casilla.obtenerEmergencia().entregarseA(this);
         aplicarEstilo();
     }
 
@@ -141,12 +143,21 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
     public void recibirSinOcupante() {
     }
 
+    @Override
+    public void recibirEmergenciaVek() {
+        this.emergenciaActiva = true;
+        this.emergencia.setText("⚠");
+    }
+
+    @Override
+    public void recibirSinEmergencia() {
+        this.emergenciaActiva = false;
+    }
+
     private void dibujarUnidad(Unidad unidad) {
         String identificador = IDENTIFICADORES_DE_UNIDAD.get(unidad.obtenerNombre());
-        this.identificador.setText(identificador);
+        String marcaDeSalud = MARCAS_DE_SALUD.get(unidad.obtenerDescripcionSalud());
+        this.identificador.setText(identificador + marcaDeSalud);
         this.vida.setText(String.valueOf(unidad.obtenerVida()));
-        if (unidad.estaContaminado()) {
-            this.identificador.setText(identificador + "*");
-        }
     }
 }

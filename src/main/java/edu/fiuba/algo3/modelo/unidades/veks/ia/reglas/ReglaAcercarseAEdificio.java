@@ -9,11 +9,18 @@ import java.util.List;
 
 public class ReglaAcercarseAEdificio implements ReglaPrioridadVek {
 
+    private final ReglaPrioridadVek siguiente;
+
+    public ReglaAcercarseAEdificio(ReglaPrioridadVek siguiente) {
+        this.siguiente = siguiente;
+    }
+
     @Override
-    public boolean intentarEjecutar(Vek vek, List<Posicion> posicionesAlcanzables, Tablero tablero) {
+    public void ejecutar(Vek vek, List<Posicion> posicionesAlcanzables, Tablero tablero) {
         List<Posicion> edificios = obtenerPosicionesEdificios(tablero);
         if (edificios.isEmpty() || posicionesAlcanzables.isEmpty()) {
-            return false;
+            this.siguiente.ejecutar(vek, posicionesAlcanzables, tablero);
+            return;
         }
 
         Posicion edificioObjetivo = edificios.get(0);
@@ -40,7 +47,6 @@ public class ReglaAcercarseAEdificio implements ReglaPrioridadVek {
             vek.moverA(mejorDestino, tablero);
         }
         // Prioridad 3: se acerca sin anunciar ataque.
-        return true;
     }
 
     private List<Posicion> obtenerPosicionesEdificios(Tablero tablero) {

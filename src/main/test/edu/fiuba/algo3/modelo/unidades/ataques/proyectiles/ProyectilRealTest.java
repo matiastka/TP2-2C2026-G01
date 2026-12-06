@@ -11,7 +11,6 @@ import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Luciernaga;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ProyectilRealTest {
@@ -84,13 +83,18 @@ public class ProyectilRealTest {
     }
 
     @Test
-    public void test05LanzarDesdeEnTrayectoriaDespejadaNoLanzaExcepcion() {
+    public void test05LanzarDesdeEnTrayectoriaDespejadaNoDaniaAUnidadesFueraDeLaLinea() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(2, 0);
+        Vek fueraDeTrayectoria = new Luciernaga();
+        fueraDeTrayectoria.colocarseEn(new Posicion(3, 3), tablero);
         ProyectilReal proyectil = new ProyectilReal(1, new EfectoNulo(), new Este(), tablero);
 
-        // Act & Assert
-        assertDoesNotThrow(() -> proyectil.lanzarDesde(origen));
+        // Act
+        proyectil.lanzarDesde(origen);
+
+        // Assert
+        assertEquals(3, fueraDeTrayectoria.obtenerVida());
     }
 }

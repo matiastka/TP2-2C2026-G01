@@ -41,14 +41,18 @@ public class LuciernagaTest {
     }
 
     @Test
-    public void test03LaLuciernagaPuedeAtacarUnaCasillaLejanaEnLineaRecta() {
+    public void test03LaLuciernagaAmenazaLasCasillasEnLineaRectaAlPrepararAtaque() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Luciernaga vek = new Luciernaga();
         vek.colocarseEn(new Posicion(3, 3), tablero);
+        Posicion objetivoLejano = new Posicion(3, 7);
 
-        // Act & Assert
-        assertDoesNotThrow(() -> vek.prepararAtaque(new Posicion(3, 7)));
+        // Act
+        vek.prepararAtaque(objetivoLejano);
+
+        // Assert
+        assertTrue(vek.obtenerPosicionesAmenazadas(tablero).contains(objetivoLejano));
     }
 
     @Test

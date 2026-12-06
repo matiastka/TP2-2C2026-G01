@@ -6,3 +6,15 @@ ASSSSCSA
 ASSSECSA
 ASSSSCSA
 AMMMSCSA
+MECHS
+Combate 6 1
+Canon 6 2
+Artilleria 6 3
+VEKS
+Luciernaga 1 2
+Saltador 1 3
+Avispon 1 6
+EMERGENCIAS
+Saltador
+Avispon
+Luciernaga

@@ -1,13 +1,15 @@
 package edu.fiuba.algo3.modelo.partida;
 
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidades.GrupoDeUnidades;
+import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.InteligenciaArtificialVek;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Enjambre {
+public class Enjambre implements GrupoDeUnidades {
 
     private final List<Vek> veks;
     private final InteligenciaArtificialVek ia;
@@ -36,11 +38,14 @@ public class Enjambre {
     }
     public void retirarDestruidos(Tablero tablero) {
         for (Vek vek : List.copyOf(this.veks)) {
-            if (vek.retirarseSiEstaDestruida(tablero)) {
-                this.veks.remove(vek);
-                this.eliminados++;
-            }
+            vek.retirarseSiEstaDestruida(tablero, this);
         }
+    }
+
+    @Override
+    public void retirar(Unidad unidad) {
+        this.veks.remove(unidad);
+        this.eliminados++;
     }
 
     public int cantidadDeEliminados() {

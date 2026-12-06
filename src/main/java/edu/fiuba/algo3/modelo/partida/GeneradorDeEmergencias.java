@@ -16,6 +16,10 @@ public class GeneradorDeEmergencias {
         this(new FabricaDeVeks(), ORDEN_DE_FILAS);
     }
 
+    public GeneradorDeEmergencias(FabricaDeVeks fabrica) {
+        this(fabrica, ORDEN_DE_FILAS);
+    }
+
     public GeneradorDeEmergencias(FabricaDeVeks fabrica, List<Integer> filas) {
         this.fabrica = fabrica;
         this.filas = List.copyOf(filas);

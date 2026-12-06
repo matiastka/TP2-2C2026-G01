@@ -25,10 +25,11 @@ public class MovimientoVolador implements Movimiento, Transito {
         if (!origen.estaAlAlcanceDe(destino, rango)) {
             throw new DestinoNoAlcanzableException();
         }
-        aterrizarEn(destino, tablero);
+        validarDestino(destino, tablero);
     }
 
-    private void aterrizarEn(Posicion destino, Tablero tablero) {
+    @Override
+    public void validarDestino(Posicion destino, Tablero tablero) {
         tablero.recibirTransitoEn(destino, this);
     }
 

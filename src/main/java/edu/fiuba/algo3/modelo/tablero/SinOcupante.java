@@ -9,11 +9,6 @@ import java.util.List;
 
 public class SinOcupante implements Ocupante {
     @Override
-    public boolean ocupaCasilla() {
-        return false;
-    }
-
-    @Override
     public void recibirDanio(int danio) {
 
     }

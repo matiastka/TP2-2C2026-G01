@@ -1,12 +1,14 @@
 package edu.fiuba.algo3.modelo.partida;
 
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidades.GrupoDeUnidades;
+import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Escuadron {
+public class Escuadron implements GrupoDeUnidades {
 
     private final List<Mech> mechs;
 
@@ -22,10 +24,13 @@ public class Escuadron {
 
     public void retirarDestruidos(Tablero tablero) {
         for (Mech mech : List.copyOf(this.mechs)) {
-            if (mech.retirarseSiEstaDestruida(tablero)) {
-                this.mechs.remove(mech);
-            }
+            mech.retirarseSiEstaDestruida(tablero, this);
         }
+    }
+
+    @Override
+    public void retirar(Unidad unidad) {
+        this.mechs.remove(unidad);
     }
 
     public boolean fueDestruido() {
