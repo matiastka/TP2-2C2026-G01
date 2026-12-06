@@ -13,13 +13,6 @@ Trabajo Práctico número 2 de la materia Algoritmos y Programación III de FIUB
 
 Correctores: **Joaquin Gomez y Mateo Castaño**
 
-## Aplicacion
-La versión más reciente de la aplicación puede encontrarse en la pestaña [releases](https://github.com/fiuba/algo3_proyecto_base_tp2/releases/latest) y ejecutarse en Linux, Windows o Mac de esta forma:
-
-```bash
-$ java -jar <archivo.jar>
-```
-
 ## Informe
 
 El informe como pdf se encuentra en ...
