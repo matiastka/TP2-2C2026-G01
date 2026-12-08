@@ -12,12 +12,14 @@ import javafx.stage.Stage;
  * JavaFX App
  */
 public class App extends Application {
+    private AudioJuego audioJuego;
 
     @Override
     public void start(Stage stage) {
         String rutaMapa = "src/main/java/edu/fiuba/algo3/modelo/mapa/mapa1.txt";
         Partida partida = new LectorDeMision().leer(rutaMapa);
-
+        this.audioJuego = new AudioJuego();
+        this.audioJuego.iniciarMusica();
         VistaBarraEstado barraEstado = new VistaBarraEstado();
         BotonAccionTurno terminarTurno = new BotonAccionTurno("Terminar fase del jugador");
         ControladorPartida controlador = new ControladorPartida(partida, barraEstado);
@@ -33,13 +35,21 @@ public class App extends Application {
                 partida,
                 panelSuperior,
                 barraEstado,
-                panelLateral
+                panelLateral,
+                this.audioJuego
         );
 
         Scene scene = new Scene(vistaPrincipal, 620, 690);
         stage.setTitle("Into the Breach");
         stage.setScene(scene);
         stage.show();
+    }
+
+    @Override
+    public void stop() {
+        if (this.audioJuego != null) {
+            this.audioJuego.detener();
+        }
     }
 
     public static void main(String[] args) {

@@ -21,7 +21,8 @@ public class VistaPrincipal extends BorderPane {
             Partida partida,
             VistaPanelSuperior panelSuperior,
             VistaBarraEstado barraEstado,
-            VistaPanelLateral panelLateral
+            VistaPanelLateral panelLateral,
+            AudioJuego audioJuego
     ) {
         this.partida = partida;
         this.tableroVisual = new VistaTablero(partida);
@@ -37,7 +38,8 @@ public class VistaPrincipal extends BorderPane {
         ControladorCasilla controladorCasilla = new ControladorCasilla(
                 this.partida,
                 this.seleccion,
-                this.barraEstado
+                this.barraEstado,
+                audioJuego
         );
         this.panelLateral.configurarSeleccion(this.seleccion);
         this.tableroVisual.agregarReceptor(controladorCasilla);
