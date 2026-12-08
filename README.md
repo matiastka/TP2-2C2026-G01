@@ -48,7 +48,7 @@ Compila y abre el juego.
 
 ## Mapa
 
-La misión se carga desde `src/main/java/edu/fiuba/algo3/modelo/mapa/mapa1.txt`. El archivo tiene cuatro partes:
+Al iniciar una partida se elige al azar uno de los siete mapas (`mapa1.txt` a `mapa7.txt`), ubicados en `src/main/java/edu/fiuba/algo3/modelo/mapa/`. Cada archivo tiene cuatro partes:
 
 1. Ocho filas de ocho letras con el terreno: `S` Suelo, `E` Edificio, `M` Montaña, `A` Agua, `C` Ácido.
 2. `MECHS`: una línea por Mech con su tipo, fila y columna (por ejemplo `Combate 6 1`).

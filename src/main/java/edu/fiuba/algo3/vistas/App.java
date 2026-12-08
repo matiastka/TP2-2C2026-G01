@@ -3,10 +3,11 @@ package edu.fiuba.algo3.vistas;
 import edu.fiuba.algo3.controllers.ControladorPartida;
 import edu.fiuba.algo3.modelo.mapa.LectorDeMision;
 import edu.fiuba.algo3.modelo.partida.Partida;
-import edu.fiuba.algo3.vistas.componentes.BotonAccionTurno;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * JavaFX App
@@ -16,16 +17,19 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        String rutaMapa = "src/main/java/edu/fiuba/algo3/modelo/mapa/mapa1.txt";
-        Partida partida = new LectorDeMision().leer(rutaMapa);
         this.audioJuego = new AudioJuego();
         this.audioJuego.iniciarMusica();
-        VistaBarraEstado barraEstado = new VistaBarraEstado();
-        BotonAccionTurno terminarTurno = new BotonAccionTurno("Terminar fase del jugador");
-        ControladorPartida controlador = new ControladorPartida(partida, barraEstado);
-        terminarTurno.setOnAction(controlador);
+        iniciarPartida(stage);
+    }
 
-        VistaPanelSuperior panelSuperior = new VistaPanelSuperior(partida, terminarTurno);
+    private void iniciarPartida(Stage stage) {
+        int numeroMapa = ThreadLocalRandom.current().nextInt(1, 8);
+        String rutaMapa = "src/main/java/edu/fiuba/algo3/modelo/mapa/mapa" + numeroMapa + ".txt";
+        Partida partida = new LectorDeMision().leer(rutaMapa);
+        VistaBarraEstado barraEstado = new VistaBarraEstado();
+        ControladorPartida controlador = new ControladorPartida(partida, barraEstado);
+
+        VistaPanelSuperior panelSuperior = new VistaPanelSuperior(partida);
         VistaPanelLateral panelLateral = new VistaPanelLateral(
                 partida,
                 barraEstado,
@@ -36,7 +40,8 @@ public class App extends Application {
                 panelSuperior,
                 barraEstado,
                 panelLateral,
-                this.audioJuego
+                this.audioJuego,
+                () -> iniciarPartida(stage)
         );
 
         Scene scene = new Scene(vistaPrincipal, 620, 690);

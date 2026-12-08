@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.vistas.componentes;
 
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -10,23 +11,30 @@ public class CartelFinPartida extends StackPane {
     private final Label subtitulo;
     private final VBox tarjeta;
     private final Label resumen;
+    private final Button botonReiniciar;
 
-    public CartelFinPartida() {
+    public CartelFinPartida(Runnable accionReiniciar) {
         this.titulo = new Label();
         this.subtitulo = new Label();
         this.tarjeta = new VBox(12);
         this.resumen = new Label();
+        this.botonReiniciar = new Button("Volver a empezar");
         this.resumen.setStyle("-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: white;");
+        this.botonReiniciar.setStyle(
+                "-fx-font-size: 15; -fx-font-weight: bold; -fx-background-color: #eceff1;"
+                        + "-fx-text-fill: #263238; -fx-padding: 9 18 9 18;"
+        );
+        this.botonReiniciar.setOnAction(evento -> accionReiniciar.run());
 
         this.titulo.setStyle("-fx-font-size: 34; -fx-font-weight: bold;");
         this.subtitulo.setWrapText(true);
         this.subtitulo.setMaxWidth(360);
         this.subtitulo.setStyle("-fx-font-size: 16; -fx-alignment: center;");
         this.tarjeta.setAlignment(Pos.CENTER);
-        this.tarjeta.setMaxSize(420, 220);
+        this.tarjeta.setMaxSize(420, 280);
         this.tarjeta.setStyle("-fx-background-radius: 12; -fx-border-radius: 12;");
 
-        this.tarjeta.getChildren().addAll(this.titulo, this.subtitulo, this.resumen);
+        this.tarjeta.getChildren().addAll(this.titulo, this.subtitulo, this.resumen, this.botonReiniciar);
         getChildren().add(this.tarjeta);
         setAlignment(Pos.CENTER);
         setVisible(false);

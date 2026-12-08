@@ -22,7 +22,8 @@ public class VistaPrincipal extends BorderPane {
             VistaPanelSuperior panelSuperior,
             VistaBarraEstado barraEstado,
             VistaPanelLateral panelLateral,
-            AudioJuego audioJuego
+            AudioJuego audioJuego,
+            Runnable accionReiniciar
     ) {
         this.partida = partida;
         this.tableroVisual = new VistaTablero(partida);
@@ -43,7 +44,7 @@ public class VistaPrincipal extends BorderPane {
         );
         this.panelLateral.configurarSeleccion(this.seleccion);
         this.tableroVisual.agregarReceptor(controladorCasilla);
-        this.cartelFinPartida = new CartelFinPartida();
+        this.cartelFinPartida = new CartelFinPartida(accionReiniciar);
         StackPane centro = new StackPane(this.tableroVisual, this.cartelFinPartida);
 
         this.tableroVisual.setPadding(new Insets(10));

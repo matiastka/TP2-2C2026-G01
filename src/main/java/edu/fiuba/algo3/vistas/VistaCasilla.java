@@ -29,6 +29,7 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
             "Suelo", cargarImagen("/edu/fiuba/algo3/terrenos/suelo.jpg", 72, 72),
             "Agua", cargarImagen("/edu/fiuba/algo3/terrenos/agua.jpg", 72, 72),
             "Acido", cargarImagen("/edu/fiuba/algo3/terrenos/acido.jpg", 72, 72),
+            "Edificio", cargarImagen("/edu/fiuba/algo3/terrenos/edificio.png", 72, 72),
             "Montana", cargarImagen("/edu/fiuba/algo3/terrenos/monta\u00F1a.jpg", 72, 72)
     );
     private static final Map<String, Image> IMAGENES_DE_UNIDAD = Map.of(
