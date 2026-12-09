@@ -7,5 +7,5 @@ import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import java.util.List;
 public interface Emergencia {
     List<Vek> resolver(Casilla casilla, Tablero tablero);
-    boolean estaActiva();
+    void entregarseA(ReceptorDeEmergencia receptor);
 }

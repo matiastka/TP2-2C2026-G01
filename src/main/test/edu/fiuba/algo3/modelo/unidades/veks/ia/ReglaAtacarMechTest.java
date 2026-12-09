@@ -8,12 +8,16 @@ import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.reglas.ReglaAtacarMech;
+import edu.fiuba.algo3.modelo.unidades.veks.ia.reglas.ReglaPrioridadVek;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Saltador;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 public class ReglaAtacarMechTest {
 
@@ -21,7 +25,7 @@ public class ReglaAtacarMechTest {
     private static final String RUTA_MAPA_EDIFICIO = "src/main/test/edu/fiuba/algo3/modelo/mapa/mapa_edificio.txt";
 
     @Test
-    public void test01IntentarEjecutarDevuelveTrueCuandoHayUnMechAlAlcance() {
+    public void test01NoLeDelegaALaSiguienteReglaCuandoHayUnMechAlAlcance() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Mech mech = new Combate();
@@ -29,17 +33,18 @@ public class ReglaAtacarMechTest {
         Vek saltador = new Saltador();
         saltador.colocarseEn(new Posicion(3, 3), tablero);
         List<Posicion> posicionesAlcanzables = List.of(new Posicion(3, 3), new Posicion(3, 4));
-        ReglaAtacarMech regla = new ReglaAtacarMech();
+        ReglaPrioridadVek siguiente = mock(ReglaPrioridadVek.class);
+        ReglaAtacarMech regla = new ReglaAtacarMech(siguiente);
 
         // Act
-        boolean resultado = regla.intentarEjecutar(saltador, posicionesAlcanzables, tablero);
+        regla.ejecutar(saltador, posicionesAlcanzables, tablero);
 
         // Assert
-        assertTrue(resultado);
+        verifyNoInteractions(siguiente);
     }
 
     @Test
-    public void test02IntentarEjecutarMueveAlVekALaPosicionDesdeDondeAtacaAlMech() {
+    public void test02MueveAlVekALaPosicionDesdeDondeAtacaAlMech() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Mech mech = new Combate();
@@ -47,17 +52,18 @@ public class ReglaAtacarMechTest {
         Vek saltador = new Saltador();
         saltador.colocarseEn(new Posicion(3, 3), tablero);
         List<Posicion> posicionesAlcanzables = List.of(new Posicion(3, 4));
-        ReglaAtacarMech regla = new ReglaAtacarMech();
+        ReglaPrioridadVek siguiente = mock(ReglaPrioridadVek.class);
+        ReglaAtacarMech regla = new ReglaAtacarMech(siguiente);
 
         // Act
-        regla.intentarEjecutar(saltador, posicionesAlcanzables, tablero);
+        regla.ejecutar(saltador, posicionesAlcanzables, tablero);
 
         // Assert
         assertEquals(new Posicion(3, 4), saltador.obtenerPosicion());
     }
 
     @Test
-    public void test03IntentarEjecutarPreparaElAtaqueContraElMechAlAlcance() {
+    public void test03PreparaElAtaqueContraElMechAlAlcance() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Mech mech = new Combate();
@@ -65,10 +71,11 @@ public class ReglaAtacarMechTest {
         Vek saltador = new Saltador();
         saltador.colocarseEn(new Posicion(3, 3), tablero);
         List<Posicion> posicionesAlcanzables = List.of(new Posicion(3, 4));
-        ReglaAtacarMech regla = new ReglaAtacarMech();
+        ReglaPrioridadVek siguiente = mock(ReglaPrioridadVek.class);
+        ReglaAtacarMech regla = new ReglaAtacarMech(siguiente);
 
         // Act
-        regla.intentarEjecutar(saltador, posicionesAlcanzables, tablero);
+        regla.ejecutar(saltador, posicionesAlcanzables, tablero);
         saltador.resolverAtaque(tablero);
 
         // Assert
@@ -76,34 +83,36 @@ public class ReglaAtacarMechTest {
     }
 
     @Test
-    public void test04IntentarEjecutarDevuelveFalseCuandoNoHayNingunMechAlAlcance() {
+    public void test04LeDelegaALaSiguienteReglaCuandoNoHayNingunMechAlAlcance() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Vek saltador = new Saltador();
         saltador.colocarseEn(new Posicion(3, 3), tablero);
         List<Posicion> posicionesAlcanzables = List.of(new Posicion(3, 3), new Posicion(3, 4));
-        ReglaAtacarMech regla = new ReglaAtacarMech();
+        ReglaPrioridadVek siguiente = mock(ReglaPrioridadVek.class);
+        ReglaAtacarMech regla = new ReglaAtacarMech(siguiente);
 
         // Act
-        boolean resultado = regla.intentarEjecutar(saltador, posicionesAlcanzables, tablero);
+        regla.ejecutar(saltador, posicionesAlcanzables, tablero);
 
         // Assert
-        assertFalse(resultado);
+        verify(siguiente).ejecutar(saltador, posicionesAlcanzables, tablero);
     }
 
     @Test
-    public void test05IntentarEjecutarNoAtacaAUnEdificioAunqueEsteAlAlcance() {
+    public void test05LeDelegaALaSiguienteReglaSiSoloHayUnEdificioAlAlcance() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_EDIFICIO);
         Vek saltador = new Saltador();
         saltador.colocarseEn(new Posicion(3, 1), tablero);
         List<Posicion> posicionesAlcanzables = List.of(new Posicion(3, 2));
-        ReglaAtacarMech regla = new ReglaAtacarMech();
+        ReglaPrioridadVek siguiente = mock(ReglaPrioridadVek.class);
+        ReglaAtacarMech regla = new ReglaAtacarMech(siguiente);
 
         // Act
-        boolean resultado = regla.intentarEjecutar(saltador, posicionesAlcanzables, tablero);
+        regla.ejecutar(saltador, posicionesAlcanzables, tablero);
 
         // Assert
-        assertFalse(resultado);
+        verify(siguiente).ejecutar(saltador, posicionesAlcanzables, tablero);
     }
 }

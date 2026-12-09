@@ -132,9 +132,11 @@ public class MechEnjambreTest {
 
         // Act
         mech.deshacerMovimiento(tablero);
+        Combate otraUnidad = new Combate();
+        otraUnidad.colocarseEn(destino, tablero);
 
         // Assert
-        assertTrue(tablero.enCasilla(destino).estaLibre());
+        assertEquals(destino, otraUnidad.obtenerPosicion());
     }
 
     @Test

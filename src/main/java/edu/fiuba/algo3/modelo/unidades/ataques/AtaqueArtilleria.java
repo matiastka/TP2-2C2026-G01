@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.modelo.unidades.ataques;
 
-import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
-import edu.fiuba.algo3.modelo.tablero.EfectoImpacto;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.unidades.ataques.efectos.EfectoImpacto;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;

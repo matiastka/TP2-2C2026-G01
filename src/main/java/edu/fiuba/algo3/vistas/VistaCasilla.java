@@ -2,24 +2,43 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.modelo.Observador;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.modelo.tablero.Ocupante;
-import edu.fiuba.algo3.modelo.tablero.ReceptorDeOcupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.ReceptorDeOcupante;
+import edu.fiuba.algo3.modelo.tablero.emergencias.ReceptorDeEmergencia;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 
+import java.net.URL;
 import java.util.Map;
 
-public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcupante {
+public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcupante, ReceptorDeEmergencia {
     private static final Map<String, String> ESTILOS_DE_TERRENO = Map.of(
             "Suelo", "-fx-background-color: #81c784;",
             "Agua", "-fx-background-color: #64b5f6;",
             "Acido", "-fx-background-color: #aed581;",
             "Edificio", "-fx-background-color: #b0bec5;",
             "Montana", "-fx-background-color: #a1887f;"
+    );
+    private static final Map<String, Image> IMAGENES_DE_TERRENO = Map.of(
+            "Suelo", cargarImagen("/edu/fiuba/algo3/terrenos/suelo.jpg", 72, 72),
+            "Agua", cargarImagen("/edu/fiuba/algo3/terrenos/agua.jpg", 72, 72),
+            "Acido", cargarImagen("/edu/fiuba/algo3/terrenos/acido.jpg", 72, 72),
+            "Edificio", cargarImagen("/edu/fiuba/algo3/terrenos/edificio.png", 72, 72),
+            "Montana", cargarImagen("/edu/fiuba/algo3/terrenos/monta\u00F1a.jpg", 72, 72)
+    );
+    private static final Map<String, Image> IMAGENES_DE_UNIDAD = Map.of(
+            "Combate", cargarImagen("/edu/fiuba/algo3/unidades/combate.png", 48, 48),
+            "Canon", cargarImagen("/edu/fiuba/algo3/unidades/canon.png", 48, 48),
+            "Artilleria", cargarImagen("/edu/fiuba/algo3/unidades/artilleria.png", 48, 48),
+            "Luciernaga", cargarImagen("/edu/fiuba/algo3/unidades/luciernaga.png", 48, 48),
+            "Saltador", cargarImagen("/edu/fiuba/algo3/unidades/saltador.png", 48, 48),
+            "Avispon", cargarImagen("/edu/fiuba/algo3/unidades/avispon.png", 48, 48)
     );
     private static final Map<String, String> IDENTIFICADORES_DE_UNIDAD = Map.of(
             "Combate", "C",
@@ -29,12 +48,18 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
             "Saltador", "S",
             "Avispon", "V"
     );
+    private static final Map<String, String> MARCAS_DE_SALUD = Map.of(
+            "Sano", "",
+            "Contaminado", "*"
+    );
 
     private final Casilla casilla;
     private Ocupante ocupanteAnterior;
     private final Label identificador;
     private final Label vida;
     private final Label emergencia;
+    private final ImageView imagenTerreno;
+    private final ImageView imagenUnidad;
     private String estiloTerreno;
     private boolean amenazada;
     private boolean destinoValido;
@@ -50,15 +75,30 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
         this.identificador = new Label("");
         this.vida = new Label("");
         this.emergencia = new Label("");
+        this.imagenTerreno = new ImageView();
+        this.imagenTerreno.setFitWidth(72);
+        this.imagenTerreno.setFitHeight(72);
+        this.imagenUnidad = new ImageView();
+        this.imagenUnidad.setFitWidth(48);
+        this.imagenUnidad.setFitHeight(48);
+        this.imagenUnidad.setPreserveRatio(true);
 
         this.identificador.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: white;");
         this.vida.setStyle("-fx-font-size: 11; -fx-text-fill: white;");
         this.emergencia.setStyle("-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #ff5252;");
 
+        StackPane.setAlignment(this.imagenTerreno, Pos.CENTER);
+        StackPane.setAlignment(this.imagenUnidad, Pos.CENTER);
         StackPane.setAlignment(this.vida, Pos.BOTTOM_RIGHT);
         StackPane.setAlignment(this.emergencia, Pos.TOP_LEFT);
         setPrefSize(72, 72);
-        getChildren().addAll(this.identificador, this.vida, this.emergencia);
+        getChildren().addAll(
+                this.imagenTerreno,
+                this.imagenUnidad,
+                this.identificador,
+                this.vida,
+                this.emergencia
+        );
 
         actualizar();
         setOnMouseClicked(new ManejadorClickCasilla(this));
@@ -81,12 +121,13 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
         this.identificador.setText("");
         this.vida.setText("");
         this.emergencia.setText("");
-        this.estiloTerreno = ESTILOS_DE_TERRENO.get(this.casilla.obtenerTerreno().obtenerNombre());
+        String nombreTerreno = this.casilla.obtenerTerreno().obtenerNombre();
+        this.estiloTerreno = ESTILOS_DE_TERRENO.get(nombreTerreno);
+        Image imagenTerreno = IMAGENES_DE_TERRENO.get(nombreTerreno);
+        this.imagenTerreno.setImage(imagenTerreno);
+        this.imagenTerreno.setVisible(imagenTerreno != null);
         this.casilla.obtenerOcupante().entregarseA(this);
-        this.emergenciaActiva = this.casilla.obtenerEmergencia().estaActiva();
-        if (this.emergenciaActiva) {
-            this.emergencia.setText("⚠");
-        }
+        this.casilla.obtenerEmergencia().entregarseA(this);
         aplicarEstilo();
     }
 
@@ -139,14 +180,39 @@ public class VistaCasilla extends StackPane implements Observador, ReceptorDeOcu
 
     @Override
     public void recibirSinOcupante() {
+        this.imagenUnidad.setVisible(false);
+    }
+
+    @Override
+    public void recibirEmergenciaVek() {
+        this.emergenciaActiva = true;
+        this.emergencia.setText("⚠");
+    }
+
+    @Override
+    public void recibirSinEmergencia() {
+        this.emergenciaActiva = false;
     }
 
     private void dibujarUnidad(Unidad unidad) {
         String identificador = IDENTIFICADORES_DE_UNIDAD.get(unidad.obtenerNombre());
-        this.identificador.setText(identificador);
+        String marcaDeSalud = MARCAS_DE_SALUD.get(unidad.obtenerDescripcionSalud());
+        Image imagenUnidad = IMAGENES_DE_UNIDAD.get(unidad.obtenerNombre());
+        this.imagenUnidad.setImage(imagenUnidad);
+        this.imagenUnidad.setVisible(imagenUnidad != null);
+        this.identificador.setText(imagenUnidad == null ? identificador + marcaDeSalud : marcaDeSalud);
         this.vida.setText(String.valueOf(unidad.obtenerVida()));
-        if (unidad.estaContaminado()) {
-            this.identificador.setText(identificador + "*");
+    }
+
+    private static Image cargarImagen(String ruta, int ancho, int alto) {
+        URL recurso = VistaCasilla.class.getResource(ruta);
+        if (recurso == null) {
+            throw new IllegalStateException("No se encontro el recurso: " + ruta);
         }
+        Image imagen = new Image(recurso.toExternalForm(), ancho, alto, true, false);
+        if (imagen.isError()) {
+            throw new IllegalStateException("No se pudo cargar el recurso: " + ruta, imagen.getException());
+        }
+        return imagen;
     }
 }

@@ -1,65 +1,35 @@
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.controllers.ControladorPartida;
-import edu.fiuba.algo3.modelo.mapa.LectorDeMapa;
-import edu.fiuba.algo3.modelo.partida.Enjambre;
-import edu.fiuba.algo3.modelo.partida.Escuadron;
+import edu.fiuba.algo3.modelo.mapa.LectorDeMision;
 import edu.fiuba.algo3.modelo.partida.Partida;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
-import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
-import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Artilleria;
-import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Canon;
-import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
-import edu.fiuba.algo3.modelo.unidades.veks.Vek;
-import edu.fiuba.algo3.modelo.unidades.veks.ia.InteligenciaArtificialVek;
-import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Avispon;
-import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Luciernaga;
-import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Saltador;
-import edu.fiuba.algo3.vistas.componentes.BotonAccionTurno;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * JavaFX App
  */
 public class App extends Application {
+    private AudioJuego audioJuego;
 
     @Override
     public void start(Stage stage) {
-        String rutaMapa = "src/main/java/edu/fiuba/algo3/modelo/mapa/mapa1.txt";
-        Tablero tablero = new LectorDeMapa().leer(rutaMapa);
+        this.audioJuego = new AudioJuego();
+        this.audioJuego.iniciarMusica();
+        iniciarPartida(stage);
+    }
 
-        Mech combate = new Combate();
-        combate.colocarseEn(new Posicion(6, 1), tablero);
-        Mech canon = new Canon();
-        canon.colocarseEn(new Posicion(6, 2), tablero);
-        Mech artilleria = new Artilleria();
-        artilleria.colocarseEn(new Posicion(6, 3), tablero);
-
-        Vek luciernaga = new Luciernaga();
-        luciernaga.colocarseEn(new Posicion(1, 2), tablero);
-        Vek saltador = new Saltador();
-        saltador.colocarseEn(new Posicion(1, 3), tablero);
-        Vek avispon = new Avispon();
-        avispon.colocarseEn(new Posicion(1, 6), tablero);
-
-        Escuadron escuadron = new Escuadron(List.of(combate, canon, artilleria));
-        Enjambre enjambre = new Enjambre(
-                List.of(luciernaga, saltador, avispon),
-                new InteligenciaArtificialVek()
-        );
-        Partida partida = new Partida(tablero, escuadron, enjambre);
-
+    private void iniciarPartida(Stage stage) {
+        int numeroMapa = ThreadLocalRandom.current().nextInt(1, 8);
+        String rutaMapa = "src/main/java/edu/fiuba/algo3/modelo/mapa/mapa" + numeroMapa + ".txt";
+        Partida partida = new LectorDeMision().leer(rutaMapa);
         VistaBarraEstado barraEstado = new VistaBarraEstado();
-        BotonAccionTurno terminarTurno = new BotonAccionTurno("Terminar fase del jugador");
         ControladorPartida controlador = new ControladorPartida(partida, barraEstado);
-        terminarTurno.setOnAction(controlador);
 
-        VistaPanelSuperior panelSuperior = new VistaPanelSuperior(partida, terminarTurno);
+        VistaPanelSuperior panelSuperior = new VistaPanelSuperior(partida);
         VistaPanelLateral panelLateral = new VistaPanelLateral(
                 partida,
                 barraEstado,
@@ -69,13 +39,22 @@ public class App extends Application {
                 partida,
                 panelSuperior,
                 barraEstado,
-                panelLateral
+                panelLateral,
+                this.audioJuego,
+                () -> iniciarPartida(stage)
         );
 
         Scene scene = new Scene(vistaPrincipal, 620, 690);
         stage.setTitle("Into the Breach");
         stage.setScene(scene);
         stage.show();
+    }
+
+    @Override
+    public void stop() {
+        if (this.audioJuego != null) {
+            this.audioJuego.detener();
+        }
     }
 
     public static void main(String[] args) {

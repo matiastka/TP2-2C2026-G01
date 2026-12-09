@@ -1,6 +1,7 @@
 module edu.fiuba.algo3 {
     requires javafx.controls;
     requires json.simple;
+    requires javafx.media;
     requires java.desktop;
     exports edu.fiuba.algo3;
     exports edu.fiuba.algo3.modelo;
@@ -8,7 +9,13 @@ module edu.fiuba.algo3 {
     exports edu.fiuba.algo3.vistas;
     exports edu.fiuba.algo3.modelo.mapa;
     exports edu.fiuba.algo3.modelo.partida;
+    exports edu.fiuba.algo3.modelo.partida.emergencia;
+    exports edu.fiuba.algo3.modelo.partida.unidades;
+    exports edu.fiuba.algo3.modelo.partida.unidades.creadorDeMech;
+    exports edu.fiuba.algo3.modelo.partida.unidades.creadorDeVeks;
     exports edu.fiuba.algo3.modelo.tablero;
+    exports edu.fiuba.algo3.modelo.tablero.buscadores;
+    exports edu.fiuba.algo3.modelo.tablero.ocupante;
     exports edu.fiuba.algo3.modelo.terrenos;
     exports edu.fiuba.algo3.modelo.unidades;
     exports edu.fiuba.algo3.modelo.unidades.mechs;
@@ -32,5 +39,5 @@ module edu.fiuba.algo3 {
     exports edu.fiuba.algo3.modelo.unidades.veks.unidadesVek;
     exports edu.fiuba.algo3.modelo.unidades.veks.estado;
     exports edu.fiuba.algo3.vistas.seleccion;
-    exports edu.fiuba.algo3.vistas.componentes;
-}
+    exports edu.fiuba.algo3.vistas.componentes;}
+   

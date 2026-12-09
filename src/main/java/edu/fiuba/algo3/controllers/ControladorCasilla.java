@@ -4,6 +4,7 @@ import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.tablero.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
+import edu.fiuba.algo3.vistas.AudioJuego;
 import edu.fiuba.algo3.vistas.ReceptorDeClicEnCasilla;
 import edu.fiuba.algo3.vistas.VistaBarraEstado;
 import edu.fiuba.algo3.vistas.seleccion.ManejadorAccionesSeleccion;
@@ -13,11 +14,18 @@ public class ControladorCasilla implements ReceptorDeClicEnCasilla, ManejadorAcc
     private final Partida partida;
     private final SeleccionJugador seleccion;
     private final VistaBarraEstado barraEstado;
+    private final AudioJuego audioJuego;
 
-    public ControladorCasilla(Partida partida, SeleccionJugador seleccion, VistaBarraEstado barraEstado) {
+    public ControladorCasilla(
+            Partida partida,
+            SeleccionJugador seleccion,
+            VistaBarraEstado barraEstado,
+            AudioJuego audioJuego
+    ) {
         this.partida = partida;
         this.seleccion = seleccion;
         this.barraEstado = barraEstado;
+        this.audioJuego = audioJuego;
     }
 
     @Override
@@ -42,8 +50,13 @@ public class ControladorCasilla implements ReceptorDeClicEnCasilla, ManejadorAcc
 
     @Override
     public void atacar(Mech mech, Posicion objetivo) {
+        int veksEliminadosAntes = this.partida.obtenerVeksEliminados();
         mech.atacarA(objetivo, this.partida.obtenerTablero());
+        this.audioJuego.reproducirAtaque(mech);
         this.partida.retirarVeksMuertos();
+        if (this.partida.obtenerVeksEliminados() > veksEliminadosAntes) {
+            this.audioJuego.reproducirMuerteVek();
+        }
         this.seleccion.ataqueRealizado(mech);
         this.partida.verificarFinInmediato();
     }

@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 public class EmergenciaVekTest {
 
@@ -44,5 +46,18 @@ public class EmergenciaVekTest {
 
         // Assert
         assertEquals(List.of(), emergidos);
+    }
+
+    @Test
+    public void test03SeEntregaAlReceptorComoEmergenciaDeVek() {
+        // Arrange
+        Emergencia emergencia = new EmergenciaVek(new Luciernaga());
+        ReceptorDeEmergencia receptor = mock(ReceptorDeEmergencia.class);
+
+        // Act
+        emergencia.entregarseA(receptor);
+
+        // Assert
+        verify(receptor).recibirEmergenciaVek();
     }
 }

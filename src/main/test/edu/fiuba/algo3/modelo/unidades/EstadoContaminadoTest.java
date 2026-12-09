@@ -32,4 +32,16 @@ public class EstadoContaminadoTest {
         // Assert
         assertEquals(2, danioCalculado);
     }
+
+    @Test
+    public void test03LaDescripcionEsContaminado() {
+        // Arrange
+        EstadoContaminado estado = new EstadoContaminado();
+
+        // Act
+        String descripcion = estado.obtenerDescripcion();
+
+        // Assert
+        assertEquals("Contaminado", descripcion);
+    }
 }

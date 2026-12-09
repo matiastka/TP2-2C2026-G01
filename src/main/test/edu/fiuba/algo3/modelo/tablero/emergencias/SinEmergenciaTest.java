@@ -10,7 +10,8 @@ import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 public class SinEmergenciaTest {
 
@@ -25,9 +26,11 @@ public class SinEmergenciaTest {
 
         // Act
         sinEmergencia.resolver(casilla, tablero);
+        Combate otraUnidad = new Combate();
+        otraUnidad.colocarseEn(new Posicion(3, 3), tablero);
 
         // Assert
-        assertTrue(casilla.estaLibre());
+        assertEquals(new Posicion(3, 3), otraUnidad.obtenerPosicion());
     }
 
     @Test
@@ -45,5 +48,18 @@ public class SinEmergenciaTest {
 
         // Assert
         assertEquals(3, mech.obtenerVida());
+    }
+
+    @Test
+    public void test03SeEntregaAlReceptorComoSinEmergencia() {
+        // Arrange
+        Emergencia sinEmergencia = new SinEmergencia();
+        ReceptorDeEmergencia receptor = mock(ReceptorDeEmergencia.class);
+
+        // Act
+        sinEmergencia.entregarseA(receptor);
+
+        // Assert
+        verify(receptor).recibirSinEmergencia();
     }
 }

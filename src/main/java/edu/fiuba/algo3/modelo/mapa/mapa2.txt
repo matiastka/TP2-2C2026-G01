@@ -1,0 +1,20 @@
+SSMSSMSS
+SESSSESS
+SSSSASSS
+MSSSESSM
+SSCSSCSS
+SSSSSSSS
+ESSSESSS
+SSMSSMSS
+MECHS
+Combate 7 0
+Canon 7 3
+Artilleria 7 7
+VEKS
+Luciernaga 0 0
+Saltador 0 3
+Avispon 0 7
+EMERGENCIAS
+Avispon
+Saltador
+Luciernaga

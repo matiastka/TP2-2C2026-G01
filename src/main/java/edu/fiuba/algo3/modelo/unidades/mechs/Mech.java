@@ -2,6 +2,8 @@ package edu.fiuba.algo3.modelo.unidades.mechs;
 
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.tablero.ocupante.ReceptorDeOcupante;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.estados.EstadoSalud;
 import edu.fiuba.algo3.modelo.unidades.mechs.estado.arma.EstadoArma;

@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.vistas.seleccion;
 
 import edu.fiuba.algo3.modelo.tablero.Casilla;
-import edu.fiuba.algo3.modelo.tablero.ReceptorDeOcupante;
+import edu.fiuba.algo3.modelo.tablero.ocupante.ReceptorDeOcupante;
 import edu.fiuba.algo3.modelo.unidades.mechs.Mech;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 

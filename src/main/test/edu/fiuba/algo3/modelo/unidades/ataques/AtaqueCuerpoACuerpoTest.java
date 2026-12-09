@@ -2,7 +2,7 @@
 package edu.fiuba.algo3.modelo.unidades.ataques;
 
 import edu.fiuba.algo3.modelo.mapa.LectorDeMapa;
-import edu.fiuba.algo3.modelo.tablero.BuscadorDeObjetivos;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Este;
@@ -14,7 +14,6 @@ import edu.fiuba.algo3.modelo.unidades.veks.Vek;
 import edu.fiuba.algo3.modelo.unidades.veks.unidadesVek.Luciernaga;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
@@ -71,14 +70,19 @@ public class AtaqueCuerpoACuerpoTest {
     }
 
     @Test
-    public void test04EjecutarHaciaFueraDelTableroNoLanzaExcepcion() {
+    public void test04EjecutarHaciaFueraDelTableroNoDaniaALaUnidadDeAtras() {
         // Arrange
         Tablero tablero = new LectorDeMapa().leer(RUTA_MAPA_LIBRE);
         Posicion origen = new Posicion(0, 0);
+        Vek unidadDeAtras = new Luciernaga();
+        unidadDeAtras.colocarseEn(new Posicion(1, 0), tablero);
         Ataque ataque = new AtaqueCuerpoACuerpo(2, new EfectoNulo());
 
-        // Act & Assert
-        assertDoesNotThrow(() -> ataque.ejecutar(origen, new Norte(), tablero));
+        // Act
+        ataque.ejecutar(origen, new Norte(), tablero);
+
+        // Assert
+        assertEquals(3, unidadDeAtras.obtenerVida());
     }
 
     @Test

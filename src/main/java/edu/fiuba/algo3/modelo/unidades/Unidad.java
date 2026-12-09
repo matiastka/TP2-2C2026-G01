@@ -3,13 +3,17 @@ package edu.fiuba.algo3.modelo.unidades;
 import edu.fiuba.algo3.modelo.SujetoObservable;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeEmergencias;
+import edu.fiuba.algo3.modelo.tablero.buscadores.BuscadorDeObjetivos;
 import edu.fiuba.algo3.modelo.tablero.direcciones.Direccion;
 import edu.fiuba.algo3.modelo.tablero.emergencias.EmergenciaVek;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.unidades.estados.EstadoContaminado;
 import edu.fiuba.algo3.modelo.unidades.estados.EstadoSalud;
 import edu.fiuba.algo3.modelo.unidades.estados.EstadoSano;
 import edu.fiuba.algo3.modelo.unidades.movimientos.Movimiento;
 import edu.fiuba.algo3.modelo.unidades.veks.Vek;
+import edu.fiuba.algo3.modelo.unidades.ataques.efectos.EfectoImpacto;
 
 import java.util.List;
 
@@ -48,6 +52,7 @@ public abstract class Unidad extends SujetoObservable implements Ocupante {
     }
 
     public void colocarseEn(Posicion posicion, Tablero tablero) {
+        this.movimiento.validarDestino(posicion, tablero);
         tablero.ocuparCasilla(posicion, this);
         this.posicion = posicion;
     }
@@ -67,11 +72,6 @@ public abstract class Unidad extends SujetoObservable implements Ocupante {
     }
 
     public abstract String obtenerNombre();
-
-    @Override
-    public boolean ocupaCasilla() {
-        return true;
-    }
 
     public Posicion obtenerPosicion() {
         return posicion;
@@ -121,8 +121,8 @@ public abstract class Unidad extends SujetoObservable implements Ocupante {
         return this.estadoSalud;
     }
 
-    public boolean estaContaminado() {
-        return this.estadoSalud.estaContaminado();
+    public String obtenerDescripcionSalud() {
+        return this.estadoSalud.obtenerDescripcion();
     }
 
     protected void establecerEstadoSalud(EstadoSalud estado) {
@@ -163,12 +163,12 @@ public abstract class Unidad extends SujetoObservable implements Ocupante {
     public void ofrecerParaEmergencia(BuscadorDeEmergencias buscador, Casilla casilla) {
     }
 
-    public boolean retirarseSiEstaDestruida(Tablero tablero) {
+    public void retirarseSiEstaDestruida(Tablero tablero, GrupoDeUnidades grupo) {
         if (this.vida > 0) {
-            return false;
+            return;
         }
         tablero.desOcuparCasilla(this.posicion);
-        return true;
+        grupo.retirar(this);
     }
 
 

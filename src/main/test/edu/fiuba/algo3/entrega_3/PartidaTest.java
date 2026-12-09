@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PartidaTest {
 
@@ -67,9 +66,11 @@ public class PartidaTest {
 
         // Act
         partida.terminarFaseJugador();
+        Combate otraUnidad = new Combate();
+        otraUnidad.colocarseEn(posicionDelVek, tablero);
 
         // Assert
-        assertTrue(tablero.enCasilla(posicionDelVek).estaLibre());
+        assertEquals(posicionDelVek, otraUnidad.obtenerPosicion());
     }
 
     @Test

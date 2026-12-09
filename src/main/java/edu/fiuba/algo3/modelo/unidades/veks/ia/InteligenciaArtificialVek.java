@@ -7,29 +7,25 @@ import edu.fiuba.algo3.modelo.unidades.veks.ia.reglas.ReglaAcercarseAEdificio;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.reglas.ReglaAtacarEdificio;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.reglas.ReglaAtacarMech;
 import edu.fiuba.algo3.modelo.unidades.veks.ia.reglas.ReglaPrioridadVek;
+import edu.fiuba.algo3.modelo.unidades.veks.ia.reglas.SinRegla;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class InteligenciaArtificialVek {
 
-    private final List<ReglaPrioridadVek> reglas;
+    private final ReglaPrioridadVek primeraRegla;
 
     public InteligenciaArtificialVek() {
-        this.reglas = List.of(
-                new ReglaAtacarEdificio(),
-                new ReglaAtacarMech(),
-                new ReglaAcercarseAEdificio()
-        );
+        this.primeraRegla = new ReglaAtacarEdificio(
+                new ReglaAtacarMech(
+                        new ReglaAcercarseAEdificio(
+                                new SinRegla())));
     }
 
     public void decidirTurno(Vek vek, Tablero tablero) {
         List<Posicion> posicionesValidas = obtenerPosicionesAlcanzablesYSeguras(vek, tablero);
-        for (ReglaPrioridadVek regla : reglas) {
-            if (regla.intentarEjecutar(vek, posicionesValidas, tablero)) {
-                return;
-            }
-        }
+        this.primeraRegla.ejecutar(vek, posicionesValidas, tablero);
     }
 
     private List<Posicion> obtenerPosicionesAlcanzablesYSeguras(Vek vek, Tablero tablero) {

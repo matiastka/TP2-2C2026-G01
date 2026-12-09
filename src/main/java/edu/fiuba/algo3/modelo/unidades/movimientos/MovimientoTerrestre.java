@@ -29,6 +29,11 @@ public class MovimientoTerrestre implements Movimiento, Transito {
         recorrerCamino(origen, destino, tablero);
     }
 
+    @Override
+    public void validarDestino(Posicion destino, Tablero tablero) {
+        tablero.recibirTransitoEn(destino, this);
+    }
+
     private void recorrerCamino(Posicion origen, Posicion destino, Tablero tablero) {
         Direccion direccion = origen.direccionHacia(destino);
         Posicion actual = origen;

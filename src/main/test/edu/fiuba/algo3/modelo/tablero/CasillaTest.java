@@ -1,49 +1,56 @@
-
 package edu.fiuba.algo3.modelo.tablero;
 
 import edu.fiuba.algo3.modelo.terrenos.Suelo;
+import edu.fiuba.algo3.modelo.tablero.ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.unidades.mechs.unidadesMech.Combate;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 public class CasillaTest {
 
     @Test
-    public void test01UnaCasillaNuevaEstaLibre() {
+    public void test01UnaCasillaNuevaDejaAtravesarUnTransito() {
         // Arrange
         Casilla casilla = new Casilla(new Suelo(), new Posicion(0, 0));
+        Transito transito = mock(Transito.class);
 
         // Act
-        boolean estaLibre = casilla.estaLibre();
+        casilla.recibirTransito(transito);
 
         // Assert
-        assertTrue(estaLibre);
+        verify(transito).atravesar(casilla);
     }
 
     @Test
-    public void test02UnaCasillaOcupadaNoEstaLibre() {
+    public void test02UnaCasillaOcupadaHaceChocarAlTransitoConSuOcupante() {
         // Arrange
         Casilla casilla = new Casilla(new Suelo(), new Posicion(0, 0));
+        casilla.ocupar(new Combate());
+        Transito transito = mock(Transito.class);
 
         // Act
-        casilla.ocupar(new Combate());
+        casilla.recibirTransito(transito);
 
         // Assert
-        assertFalse(casilla.estaLibre());
+        verify(transito).chocarConOcupante(casilla);
     }
 
     @Test
-    public void test03UnaCasillaDesocupadaVuelveAEstarLibre() {
+    public void test03UnaCasillaDesocupadaVuelveADejarAtravesarUnTransito() {
         // Arrange
         Casilla casilla = new Casilla(new Suelo(), new Posicion(0, 0));
         casilla.ocupar(new Combate());
-
-        // Act
         casilla.desOcupar();
+        Transito transito = mock(Transito.class);
+
+        // Act
+        casilla.recibirTransito(transito);
 
         // Assert
-        assertTrue(casilla.estaLibre());
+        verify(transito).atravesar(casilla);
     }
 
     @Test
