@@ -15,7 +15,7 @@ Correctores: **Joaquin Gomez y Mateo Castaño**
 
 ## Informe
 
-El informe como pdf se encuentra en informe/TP2 2026 2C - Into the Beach.pdf
+El informe como pdf se encuentra en informe/TP2 2026 2C - Into the Breach.pdf
 
 El enlace del informe se encuentra en el siguiente [link](https://docs.google.com/document/d/1LeVATs26KKa4fm8jjH1UVbMEz03Xvldr33mfRoJDq4I/edit?usp=sharing).
 
