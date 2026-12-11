@@ -15,7 +15,7 @@ Correctores: **Joaquin Gomez y Mateo Castaño**
 
 ## Informe
 
-El informe como pdf se encuentra en ...
+El informe como pdf se encuentra en informe/TP2 2026 2C - Into the Breach.pdf
 
 El enlace del informe se encuentra en el siguiente [link](https://docs.google.com/document/d/1LeVATs26KKa4fm8jjH1UVbMEz03Xvldr33mfRoJDq4I/edit?usp=sharing).
 
@@ -43,6 +43,10 @@ Desde la carpeta del repositorio:
 ```bash
 $ mvn clean javafx:run
 ```
+
+Alternativamente, se puede compilar y ejecutar desde IntelliJ IDEA: 
+Abrir el proyecto como proyecto Maven y ejecutar la clase edu.fiuba.algo3.App, 
+o el objetivo javafx:run desde el panel de Maven.
 
 Compila y abre el juego.
 
